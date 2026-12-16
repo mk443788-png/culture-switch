@@ -256,7 +256,7 @@ function showPage(id){
 }
 function toggleLanguage(){
  lang=lang==="en"?"tr":"en";persist();
- document.getElementById("langBtn").textContent=lang==="en"?"TR":"EN";
+ document.getElementById("langBtn").textContent=lang.toUpperCase();
  document.documentElement.lang=lang;render();
 }
 function updateNav(){
@@ -435,7 +435,7 @@ function renderProfile(){
 }
 function render(){
  updateNav();
- document.getElementById("langBtn").textContent=lang==="en"?"TR":"EN";
+ document.getElementById("langBtn").textContent=lang.toUpperCase();
  renderDiscover();renderCountries();renderChallenges();renderSaved();renderProfile();
 }
 render();

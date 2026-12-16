@@ -3,118 +3,74 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101820">
 <title>CULTURE SWITCH</title>
-
 <style>
 :root{
---bg:#101820;
---surface:#1b2834;
---surface2:#243443;
---text:#f5f5f0;
---muted:#9eabb5;
---accent:#d9a86c;
+--bg:#101820;--surface:#1b2834;--surface2:#243443;
+--text:#f5f5f0;--muted:#9eabb5;--accent:#d9a86c;
 --border:#344451;
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}
-header{
-padding:22px 20px 14px;display:flex;
-justify-content:space-between;align-items:center;
-}
+header{padding:22px 20px 14px;display:flex;
+justify-content:space-between;align-items:center}
 .logo{font-size:20px;font-weight:800;letter-spacing:2px}
 .logo span{color:var(--accent)}
-select{
-background:var(--surface);color:var(--text);
-border:1px solid var(--border);border-radius:10px;padding:9px;
-}
+select{background:var(--surface);color:var(--text);
+border:1px solid var(--border);border-radius:10px;padding:9px}
 main{padding:10px 18px 110px;max-width:700px;margin:auto}
-.eyebrow{
-color:var(--accent);font-size:11px;
-letter-spacing:2px;font-weight:700;
-}
-h1{font-size:34px;line-height:1.15;margin:12px 0}
+.eyebrow{color:var(--accent);font-size:11px;
+letter-spacing:2px;font-weight:700}
+h1{font-size:32px;line-height:1.2;margin:12px 0}
 .subtitle{color:var(--muted);line-height:1.6}
-.hero{
-margin:24px 0;padding:25px;border-radius:22px;
-min-height:190px;
-background:linear-gradient(135deg,#344653,#17232d);
-display:flex;flex-direction:column;justify-content:flex-end;
-}
+.hero{margin:24px 0;padding:25px;border-radius:22px;
+min-height:190px;background:linear-gradient(135deg,#344653,#17232d);
+display:flex;flex-direction:column;justify-content:flex-end}
 .hero .symbol{font-size:40px;margin-bottom:15px}
 .hero h2{margin:0 0 8px;font-size:25px}
-.section-title{
-display:flex;justify-content:space-between;
-align-items:center;margin:28px 0 14px;
-}
+.section-title{display:flex;justify-content:space-between;
+align-items:center;margin:28px 0 14px}
 .section-title h2{font-size:19px;margin:0}
 .section-title span{color:var(--accent);font-size:12px}
-.countries{
-display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
-}
-.country{
-background:var(--surface);border:1px solid var(--border);
-border-radius:16px;padding:17px;text-align:left;
-color:var(--text);min-height:125px;
-}
+.countries{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.country{background:var(--surface);border:1px solid var(--border);
+border-radius:16px;padding:17px;text-align:left;color:var(--text);min-height:125px}
 .country .flag{font-size:30px}
-.country strong{display:block;margin-top:12px;font-size:15px}
+.country strong{display:block;margin-top:12px}
 .country small{color:var(--muted)}
-.card{
-background:var(--surface);border:1px solid var(--border);
-border-radius:18px;padding:19px;margin-bottom:13px;
-}
+.card{background:var(--surface);border:1px solid var(--border);
+border-radius:18px;padding:19px;margin-bottom:13px}
 .card h3{margin:8px 0;font-size:19px}
 .card p{color:var(--muted);line-height:1.6}
-.tag{
-color:var(--accent);font-size:11px;
-text-transform:uppercase;letter-spacing:1px;
-}
-.primary{
-background:var(--accent);color:#17212a;border:0;
-border-radius:12px;padding:13px 18px;
-font-weight:750;width:100%;margin-top:10px;
-}
-.secondary{
-background:var(--surface2);color:var(--text);
-border:1px solid var(--border);border-radius:12px;
-padding:12px;width:100%;margin-top:9px;
-}
-nav{
-position:fixed;bottom:0;left:0;right:0;
-background:#131f29;border-top:1px solid var(--border);
-display:flex;justify-content:space-around;
-padding:12px 4px calc(12px + env(safe-area-inset-bottom));
-z-index:5;
-}
-nav button{
-background:none;border:0;color:var(--muted);
-font-size:11px;display:flex;flex-direction:column;
-gap:5px;align-items:center;
-}
+.tag{color:var(--accent);font-size:11px;letter-spacing:1px}
+.primary{background:var(--accent);color:#17212a;border:0;
+border-radius:12px;padding:13px 18px;font-weight:750;width:100%;margin-top:10px}
+.secondary{background:var(--surface2);color:var(--text);
+border:1px solid var(--border);border-radius:12px;padding:12px;width:100%;margin-top:9px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#131f29;
+border-top:1px solid var(--border);display:flex;justify-content:space-around;
+padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;
+display:flex;flex-direction:column;gap:5px;align-items:center}
 nav button.active{color:var(--accent)}
 nav b{font-size:19px}
-.answer{
-display:block;width:100%;background:var(--surface2);
-color:var(--text);border:1px solid var(--border);
-border-radius:12px;padding:15px;text-align:left;margin:10px 0;
-}
+.answer{display:block;width:100%;background:var(--surface2);
+color:var(--text);border:1px solid var(--border);border-radius:12px;
+padding:15px;text-align:left;margin:10px 0}
 .answer.correct{border-color:#69b98a;background:#18392e}
 .answer.wrong{border-color:#dc7777}
 .muted{color:var(--muted)}
-.progress{
-height:6px;background:var(--surface2);
-border-radius:10px;overflow:hidden;margin:15px 0;
-}
-.progress div{height:100%;background:var(--accent)}
+.progress{height:6px;background:var(--surface2);
+border-radius:10px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:var(--accent);transition:width .2s}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat .card{margin:0}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -128,21 +84,11 @@ border-radius:10px;overflow:hidden;margin:15px 0;
 <main id="app"></main>
 
 <nav>
-<button class="active" onclick="showPage('home',this)">
-<b>⌂</b><span id="navHome">Discover</span>
-</button>
-<button onclick="showPage('countries',this)">
-<b>◎</b><span id="navCountries">Countries</span>
-</button>
-<button onclick="showPage('challenges',this)">
-<b>✦</b><span id="navChallenges">Challenges</span>
-</button>
-<button onclick="showPage('saved',this)">
-<b>♡</b><span id="navSaved">Saved</span>
-</button>
-<button onclick="showPage('profile',this)">
-<b>◉</b><span id="navProfile">Profile</span>
-</button>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b><span id="navHome">Discover</span></button>
+<button onclick="showPage('countries',this)"><b>◎</b><span id="navCountries">Countries</span></button>
+<button onclick="showPage('challenges',this)"><b>✦</b><span id="navChallenges">Challenges</span></button>
+<button onclick="showPage('saved',this)"><b>♡</b><span id="navSaved">Saved</span></button>
+<button onclick="showPage('profile',this)"><b>◉</b><span id="navProfile">Profile</span></button>
 </nav>
 
 <script>
@@ -150,66 +96,36 @@ const translations={
 en:{
 welcome:"Discover the world differently.",
 intro:"Understand cultures through real-life situations.",
-today:"TODAY'S DISCOVERY",
-featured:"Explore Japanese Culture",
-countries:"Explore Countries",
-popular:"CULTURAL DISCOVERIES",
-start:"Start exploring",
-discover:"Discover",
-challenges:"Challenges",
-saved:"Saved",
-profile:"Profile",
-question:"What should you generally do before entering a Japanese home?",
-correct:"Correct!",
-wrong:"Not quite. Learn the cultural context.",
-explanation:"In Japan, shoes are generally removed at the entrance area called genkan.",
-next:"Continue",
-score:"Your points",
-empty:"No saved discoveries yet.",
-save:"Save discovery",
-unsave:"Remove saved",
-noQuestions:"You've completed all available challenges!",
-daily:"Daily Life",
-tradition:"Traditions",
-communication:"Communication",
-etiquette:"Etiquette",
-food:"Food Culture",
-selectCountry:"Select a country",
-completed:"Completed challenges",
-back:"Back",
-discoveryCount:"discoveries"
+today:"TODAY'S DISCOVERY",featured:"Explore Japanese Culture",
+countries:"Explore Countries",popular:"CULTURAL DISCOVERIES",
+start:"Start exploring",discover:"Discover",challenges:"Challenges",
+saved:"Saved",profile:"Profile",correct:"Correct!",
+wrong:"Not quite!",next:"Continue",score:"Your points",
+empty:"No saved discoveries yet.",save:"Save discovery",
+unsave:"Remove saved",daily:"Daily Life",tradition:"Traditions",
+communication:"Communication",etiquette:"Etiquette",food:"Food Culture",
+completed:"Completed challenges",back:"Back",questions:"Questions",
+remaining:"Remaining",all:"All",finish:"Finish",
+noQuestions:"All challenges completed!",
+explanation:"Cultural context",progress:"Your progress",
+total:"Total questions",accuracy:"Correct answers"
 },
 tr:{
 welcome:"Dünyayı farklı keşfet.",
 intro:"Gerçek yaşam senaryolarıyla kültürleri tanı.",
-today:"GÜNÜN KEŞFİ",
-featured:"Japon Kültürünü Keşfet",
-countries:"Ülkeleri Keşfet",
-popular:"KÜLTÜREL KEŞİFLER",
-start:"Keşfetmeye başla",
-discover:"Keşfet",
-challenges:"Testler",
-saved:"Kaydedilenler",
-profile:"Profil",
-question:"Japonya'da bir eve girmeden önce genellikle ne yapmalısın?",
-correct:"Doğru!",
-wrong:"Tam olarak değil. Kültürel açıklamayı öğren.",
-explanation:"Japonya'da ayakkabılar genellikle genkan adı verilen giriş bölümünde çıkarılır.",
-next:"Devam et",
-score:"Puanların",
-empty:"Henüz kaydedilmiş keşif yok.",
-save:"Keşfi kaydet",
-unsave:"Kaydı kaldır",
-noQuestions:"Mevcut bütün testleri tamamladın!",
-daily:"Günlük Yaşam",
-tradition:"Gelenekler",
-communication:"İletişim",
-etiquette:"Görgü Kuralları",
-food:"Yemek Kültürü",
-selectCountry:"Bir ülke seç",
-completed:"Tamamlanan testler",
-back:"Geri",
-discoveryCount:"keşif"
+today:"GÜNÜN KEŞFİ",featured:"Japon Kültürünü Keşfet",
+countries:"Ülkeleri Keşfet",popular:"KÜLTÜREL KEŞİFLER",
+start:"Keşfetmeye başla",discover:"Keşfet",challenges:"Testler",
+saved:"Kaydedilenler",profile:"Profil",correct:"Doğru!",
+wrong:"Doğru cevap bu değil.",next:"Devam et",score:"Puanların",
+empty:"Henüz kaydedilmiş keşif yok.",save:"Keşfi kaydet",
+unsave:"Kaydı kaldır",daily:"Günlük Yaşam",tradition:"Gelenekler",
+communication:"İletişim",etiquette:"Görgü Kuralları",
+food:"Yemek Kültürü",completed:"Tamamlanan testler",
+back:"Geri",questions:"Sorular",remaining:"Kalan",
+all:"Tümü",finish:"Bitir",noQuestions:"Bütün testleri tamamladın!",
+explanation:"Kültürel açıklama",progress:"İlerlemen",
+total:"Toplam soru",accuracy:"Doğru cevaplar"
 }
 };
 
@@ -222,61 +138,102 @@ const countries=[
 ];
 
 const discoveries=[
-{id:"jp1",country:"JP",category:"daily",flag:"🇯🇵",title:{en:"Entering a Japanese Home",tr:"Japon Evine Girmek"},description:{en:"Shoes are generally removed at the entrance area called genkan. Indoor slippers may be provided.",tr:"Ayakkabılar genellikle genkan adı verilen girişte çıkarılır. Ev içinde kullanmak için terlik verilebilir."}},
-{id:"jp2",country:"JP",category:"etiquette",flag:"🇯🇵",title:{en:"The Art of Bowing",tr:"Eğilerek Selamlaşma"},description:{en:"Bowing is commonly used in Japanese greetings. Its depth and duration can vary with context and formality.",tr:"Eğilerek selamlaşma Japonya'da yaygındır. Eğilmenin derecesi ve süresi ortama ve resmiyete göre değişebilir."}},
-{id:"jp3",country:"JP",category:"food",flag:"🇯🇵",title:{en:"Chopstick Etiquette",tr:"Yemek Çubuğu Görgüsü"},description:{en:"Avoid sticking chopsticks upright in a bowl of rice, as this resembles a funeral ritual.",tr:"Yemek çubuklarını pirinç kasesine dik şekilde batırmaktan kaçınılır. Bu hareket cenaze ritüellerini çağrıştırır."}},
-{id:"jp4",country:"JP",category:"daily",flag:"🇯🇵",title:{en:"Quiet on Public Transport",tr:"Toplu Taşımada Sessizlik"},description:{en:"Quiet conversations and silent phone use are generally appreciated on Japanese public transport.",tr:"Japonya'da toplu taşımada sessiz konuşmak ve telefonu sessiz kullanmak genellikle tercih edilir."}},
-{id:"jp5",country:"JP",category:"tradition",flag:"🇯🇵",title:{en:"The Art of Gift Giving",tr:"Hediye Verme Geleneği"},description:{en:"Gift giving is an important social gesture. Presentation and thoughtful wrapping can carry special meaning.",tr:"Hediye vermek önemli bir sosyal jesttir. Sunum ve özenli paketleme özel anlam taşıyabilir."}},
+["jp1","JP","daily","🇯🇵","Entering a Japanese Home","Japon Evine Girmek","Shoes are generally removed at the entrance area called genkan.","Ayakkabılar genellikle genkan adı verilen girişte çıkarılır."],
+["jp2","JP","etiquette","🇯🇵","The Art of Bowing","Eğilerek Selamlaşma","Bowing is commonly used in Japanese greetings. Its form varies by context.","Eğilerek selamlaşma Japonya'da yaygındır. Biçimi duruma göre değişebilir."],
+["jp3","JP","food","🇯🇵","Chopstick Etiquette","Yemek Çubuğu Görgüsü","Avoid sticking chopsticks upright in a bowl of rice.","Yemek çubuklarını pirinç kasesine dik şekilde batırmaktan kaçınılır."],
+["jp4","JP","daily","🇯🇵","Quiet on Public Transport","Toplu Taşımada Sessizlik","Quiet conversations are generally appreciated on public transport.","Toplu taşımada sessiz konuşmak genellikle tercih edilir."],
+["jp5","JP","tradition","🇯🇵","The Art of Gift Giving","Hediye Verme Geleneği","Gift presentation and thoughtful wrapping can carry special meaning.","Hediye sunumu ve özenli paketleme özel anlam taşıyabilir."],
+["it1","IT","food","🇮🇹","Italian Coffee Culture","İtalyan Kahve Kültürü","Espresso is commonly enjoyed at the bar. Habits differ by region.","Espresso genellikle kafede içilir. Alışkanlıklar bölgelere göre değişir."],
+["it2","IT","food","🇮🇹","The Italian Meal","İtalyan Yemek Düzeni","Traditional meals may include antipasto, primo and secondo.","Geleneksel yemeklerde antipasto, primo ve secondo aşamaları bulunabilir."],
+["it3","IT","communication","🇮🇹","Expressive Conversation","İfade Gücü Yüksek İletişim","Gestures often accompany conversation, depending on context.","Konuşmalara sıklıkla el hareketleri eşlik eder."],
+["it4","IT","daily","🇮🇹","The Evening Passeggiata","Akşam Yürüyüşü","In many Italian towns, people enjoy an evening stroll called passeggiata.","İtalya'nın birçok kasabasında passeggiata adı verilen akşam yürüyüşü yapılır."],
+["it5","IT","tradition","🇮🇹","Regional Food Identity","Bölgesel Yemek Kimliği","Italian cuisine varies greatly by region and local ingredients.","İtalyan mutfağı bölgelere ve yerel malzemelere göre değişir."],
+["tr1","TR","tradition","🇹🇷","Turkish Hospitality","Türk Misafirperverliği","Offering tea to guests is familiar in many parts of Türkiye.","Türkiye'nin birçok bölgesinde misafire çay ikram edilir."],
+["tr2","TR","food","🇹🇷","The Turkish Breakfast","Türk Kahvaltısı","A traditional breakfast can include cheese, olives, eggs, bread and tea.","Geleneksel kahvaltıda peynir, zeytin, yumurta, ekmek ve çay bulunabilir."],
+["tr3","TR","communication","🇹🇷","Hospitality and Conversation","Misafirlik ve Sohbet","Offering refreshments and conversation are common elements of hospitality.","İkramda bulunmak ve sohbet etmek misafirperverliğin parçalarıdır."],
+["tr4","TR","daily","🇹🇷","Shoes at the Door","Kapıda Ayakkabılar","Removing outdoor shoes before entering a home is common.","Eve girmeden önce dışarıda giyilen ayakkabılar genellikle çıkarılır."],
+["tr5","TR","tradition","🇹🇷","Turkish Coffee Tradition","Türk Kahvesi Geleneği","Turkish coffee is prepared in a small pot and served in small cups.","Türk kahvesi küçük bir cezvede hazırlanır ve fincanlarda sunulur."],
+["kr1","KR","communication","🇰🇷","Respectful Greetings","Saygılı Selamlaşma","A slight bow is commonly used in formal greetings in South Korea.","Güney Kore'de resmi selamlaşmalarda hafifçe eğilmek yaygındır."],
+["kr2","KR","food","🇰🇷","Shared Side Dishes","Paylaşılan Yan Yemekler","Korean meals often include shared side dishes called banchan.","Kore yemeklerinde banchan adı verilen paylaşılan yan yemekler bulunur."],
+["kr3","KR","etiquette","🇰🇷","Using Both Hands","İki Elle Sunmak","Using both hands when giving or receiving something can express respect.","Bir şeyi iki elle vermek veya almak saygı göstergesi olabilir."],
+["kr4","KR","daily","🇰🇷","Shoes Indoors","Ev İçinde Ayakkabı","Shoes are generally removed before entering Korean homes.","Kore evlerine girerken genellikle ayakkabılar çıkarılır."],
+["kr5","KR","tradition","🇰🇷","Seollal New Year","Seollal Yeni Yılı","Seollal is the Korean Lunar New Year, celebrated with family traditions.","Seollal, aile gelenekleriyle kutlanan Kore Ay Yeni Yılı'dır."],
+["br1","BR","communication","🇧🇷","Brazilian Social Life","Brezilya'da Sosyal Yaşam","Social interaction can be warm and expressive, depending on context.","Sosyal iletişim sıcak ve dışavurumcu olabilir."],
+["br2","BR","food","🇧🇷","The Brazilian Churrasco","Brezilya Churrasco Geleneği","Churrasco is a popular barbecue tradition often associated with gatherings.","Churrasco, sosyal buluşmalarla ilişkilendirilen popüler bir barbekü geleneğidir."],
+["br3","BR","daily","🇧🇷","Beach Culture","Plaj Kültürü","Beaches are important social spaces in many Brazilian coastal cities.","Brezilya'nın birçok sahil kentinde plajlar önemli sosyal alanlardır."],
+["br4","BR","tradition","🇧🇷","Festa Junina","Festa Junina Kutlamaları","Festa Junina is a June celebration featuring music, dancing and food.","Festa Junina; müzik, dans ve yemeklerin yer aldığı haziran kutlamasıdır."],
+["br5","BR","food","🇧🇷","A Taste of Feijoada","Feijoada'nın Tadı","Feijoada is a Brazilian bean dish often served with rice.","Feijoada, genellikle pilavla sunulan Brezilya fasulye yemeğidir."]
+].map(x=>({
+id:x[0],country:x[1],category:x[2],flag:x[3],
+title:{en:x[4],tr:x[5]},
+description:{en:x[6],tr:x[7]}
+}));
 
-{id:"it1",country:"IT",category:"food",flag:"🇮🇹",title:{en:"Italian Coffee Culture",tr:"İtalyan Kahve Kültürü"},description:{en:"Espresso is commonly enjoyed at the bar. Coffee habits differ across regions and individuals.",tr:"Espresso genellikle kafede ayakta içilir. Kahve alışkanlıkları bölgelere ve kişilere göre değişir."}},
-{id:"it2",country:"IT",category:"food",flag:"🇮🇹",title:{en:"The Italian Meal",tr:"İtalyan Yemek Düzeni"},description:{en:"Traditional Italian meals may have several courses, including antipasto, primo and secondo.",tr:"Geleneksel İtalyan yemeklerinde antipasto, primo ve secondo gibi farklı yemek aşamaları bulunabilir."}},
-{id:"it3",country:"IT",category:"communication",flag:"🇮🇹",title:{en:"Expressive Conversation",tr:"İfade Gücü Yüksek İletişim"},description:{en:"Gestures often accompany conversation in Italy, although their meanings depend on context.",tr:"İtalya'da konuşmalara sıklıkla el hareketleri eşlik eder. Bu hareketlerin anlamları bağlama göre değişir."}},
-{id:"it4",country:"IT",category:"daily",flag:"🇮🇹",title:{en:"The Evening Passeggiata",tr:"Akşam Yürüyüşü"},description:{en:"In many Italian towns, people enjoy an evening stroll known as passeggiata.",tr:"İtalya'nın birçok kasabasında insanlar passeggiata adı verilen akşam yürüyüşüne çıkar."}},
-{id:"it5",country:"IT",category:"tradition",flag:"🇮🇹",title:{en:"Regional Food Identity",tr:"Bölgesel Yemek Kimliği"},description:{en:"Italian cuisine varies greatly by region. Local ingredients and traditional recipes shape food culture.",tr:"İtalyan mutfağı bölgelere göre büyük farklılıklar gösterir. Yerel malzemeler ve geleneksel tarifler yemek kültürünü şekillendirir."}},
+// Her ülke için beş soru: toplam 25 soru.
+const rawQuestions=[
+["JP","Which area is used to remove shoes in a Japanese home?","Japon evinde ayakkabıların çıkarıldığı bölümün adı nedir?",["Genkan","Tatami","Engawa"],["Genkan","Tatami","Engawa"],0,"Genkan is the entrance area where shoes are usually removed.","Genkan, ayakkabıların genellikle çıkarıldığı giriş bölümüdür."],
+["JP","What is commonly used in Japanese formal greetings?","Japonya'da resmi selamlaşmalarda ne yaygın olarak kullanılır?",["A bow","A handshake only","A high five"],["Eğilerek selamlaşma","Sadece tokalaşma","Çak bir beşlik"],0,"Bowing is a common form of greeting, with variations by context.","Eğilerek selamlaşma yaygındır; biçimi duruma göre değişebilir."],
+["JP","Which action should be avoided with chopsticks?","Yemek çubuklarıyla hangi hareketten kaçınılmalıdır?",["Passing food directly chopstick to chopstick","Resting them on a holder","Holding them normally"],["Yiyeceği çubuktan çubuğa aktarmak","Çubukları dayanağa koymak","Normal şekilde tutmak"],0,"Passing food chopstick to chopstick resembles a funeral ritual.","Yiyeceği çubuktan çubuğa aktarmak cenaze ritüelini çağrıştırır."],
+["JP","What is generally appreciated on Japanese trains?","Japon trenlerinde genellikle hangi davranış tercih edilir?",["Quiet behavior","Loud phone calls","Playing music aloud"],["Sessiz davranmak","Yüksek sesli telefon görüşmeleri","Müziği hoparlörden açmak"],0,"Quiet behavior is generally appreciated on public transport.","Toplu taşımada sessiz davranmak genellikle tercih edilir."],
+["JP","What can careful gift wrapping communicate?","Özenli hediye paketleme neyi ifade edebilir?",["Thoughtfulness","Disinterest","Urgency"],["Özen ve düşüncelilik","İlgisizlik","Acele"],0,"Presentation can be an important part of gift giving.","Sunum, hediye vermenin önemli bir parçası olabilir."],
 
-{id:"tr1",country:"TR",category:"tradition",flag:"🇹🇷",title:{en:"Turkish Hospitality",tr:"Türk Misafirperverliği"},description:{en:"Offering tea to guests is a familiar hospitality tradition in many parts of Türkiye.",tr:"Türkiye'nin birçok bölgesinde misafire çay ikram etmek yaygın bir misafirperverlik geleneğidir."}},
-{id:"tr2",country:"TR",category:"food",flag:"🇹🇷",title:{en:"The Turkish Breakfast",tr:"Türk Kahvaltısı"},description:{en:"A traditional Turkish breakfast can include cheeses, olives, eggs, bread, vegetables and tea.",tr:"Geleneksel Türk kahvaltısında peynir, zeytin, yumurta, ekmek, sebzeler ve çay bulunabilir."}},
-{id:"tr3",country:"TR",category:"communication",flag:"🇹🇷",title:{en:"Hospitality and Conversation",tr:"Misafirlik ve Sohbet"},description:{en:"Offering refreshments and spending time in conversation are common elements of hospitality in many Turkish households.",tr:"İkramda bulunmak ve sohbet etmek birçok Türk evinde misafirperverliğin önemli parçalarıdır."}},
-{id:"tr4",country:"TR",category:"daily",flag:"🇹🇷",title:{en:"Shoes at the Door",tr:"Kapıda Ayakkabılar"},description:{en:"Removing outdoor shoes before entering a home is common in many Turkish households.",tr:"Birçok Türk evinde içeri girmeden önce dışarıda giyilen ayakkabılar çıkarılır."}},
-{id:"tr5",country:"TR",category:"tradition",flag:"🇹🇷",title:{en:"Turkish Coffee Tradition",tr:"Türk Kahvesi Geleneği"},description:{en:"Turkish coffee is traditionally prepared in a small pot and served in small cups. It is also associated with hospitality.",tr:"Türk kahvesi geleneksel olarak küçük bir cezvede hazırlanır ve fincanlarda sunulur. Misafirperverlikle de ilişkilidir."}},
+["IT","Which coffee is commonly ordered at an Italian bar?","İtalya'da bir kafede yaygın olarak hangi kahve sipariş edilir?",["Espresso","Milkshake","Hot chocolate only"],["Espresso","Milkshake","Sadece sıcak çikolata"],0,"Espresso is a central part of Italian coffee culture.","Espresso, İtalyan kahve kültürünün önemli bir parçasıdır."],
+["IT","What does antipasto usually refer to?","Antipasto genellikle neyi ifade eder?",["A starter","A dessert","A coffee"],["Başlangıç yemeği","Tatlı","Kahve"],0,"Antipasto is commonly served before the main courses.","Antipasto genellikle ana yemeklerden önce sunulur."],
+["IT","What is passeggiata?","Passeggiata nedir?",["An evening stroll","A pasta shape","A coffee machine"],["Akşam yürüyüşü","Bir makarna şekli","Kahve makinesi"],0,"Passeggiata refers to a leisurely walk, often in the evening.","Passeggiata, genellikle akşam yapılan keyifli yürüyüşü ifade eder."],
+["IT","Why do regional ingredients matter in Italian cuisine?","İtalyan mutfağında bölgesel malzemeler neden önemlidir?",["They shape local food traditions","They are always identical","They replace all recipes"],["Yerel yemek geleneklerini şekillendirir","Her yerde aynıdır","Bütün tarifleri ortadan kaldırır"],0,"Regional ingredients help shape the diversity of Italian cuisine.","Bölgesel malzemeler İtalyan mutfağının çeşitliliğini şekillendirir."],
+["IT","What often accompanies conversation in Italy?","İtalya'da konuşmalara sıklıkla ne eşlik eder?",["Hand gestures","Silence only","Written notes"],["El hareketleri","Sadece sessizlik","Yazılı notlar"],0,"Gestures can accompany conversation, depending on the person and context.","Kişiye ve duruma bağlı olarak konuşmalara el hareketleri eşlik edebilir."],
 
-{id:"kr1",country:"KR",category:"communication",flag:"🇰🇷",title:{en:"Respectful Greetings",tr:"Saygılı Selamlaşma"},description:{en:"A slight bow is commonly used in formal greetings in South Korea.",tr:"Güney Kore'de resmi selamlaşmalarda hafifçe eğilmek yaygın bir davranıştır."}},
-{id:"kr2",country:"KR",category:"food",flag:"🇰🇷",title:{en:"Shared Side Dishes",tr:"Paylaşılan Yan Yemekler"},description:{en:"Korean meals often include shared side dishes called banchan.",tr:"Kore yemeklerinde banchan adı verilen ve birlikte paylaşılan yan yemekler sıklıkla bulunur."}},
-{id:"kr3",country:"KR",category:"etiquette",flag:"🇰🇷",title:{en:"Using Both Hands",tr:"İki Elle Sunmak"},description:{en:"Using both hands when giving or receiving something can express respect, especially in formal situations.",tr:"Özellikle resmi durumlarda bir şeyi iki elle vermek veya almak saygı göstergesi olabilir."}},
-{id:"kr4",country:"KR",category:"daily",flag:"🇰🇷",title:{en:"Shoes Indoors",tr:"Ev İçinde Ayakkabı"},description:{en:"Shoes are generally removed before entering Korean homes. Indoor slippers may be used.",tr:"Kore evlerine girerken genellikle ayakkabılar çıkarılır. Ev terlikleri kullanılabilir."}},
-{id:"kr5",country:"KR",category:"tradition",flag:"🇰🇷",title:{en:"Seollal New Year",tr:"Seollal Yeni Yılı"},description:{en:"Seollal is the Korean Lunar New Year, often celebrated with family gatherings and traditional customs.",tr:"Seollal, aile buluşmaları ve geleneksel uygulamalarla kutlanan Kore Ay Yeni Yılı'dır."}},
+["TR","Which drink is often offered to guests in Türkiye?","Türkiye'de misafirlere sıklıkla hangi içecek ikram edilir?",["Tea","Soda only","Energy drink"],["Çay","Sadece soda","Enerji içeceği"],0,"Tea is a familiar part of hospitality in many Turkish households.","Çay, birçok Türk evinde misafirperverliğin parçasıdır."],
+["TR","Which item is common in a traditional Turkish breakfast?","Geleneksel Türk kahvaltısında hangisi yaygındır?",["Olives","Sushi","Tacos"],["Zeytin","Suşi","Tako"],0,"Olives are commonly served with other breakfast foods.","Zeytin, diğer kahvaltılıklarla birlikte sıkça sunulur."],
+["TR","What is traditionally used to prepare Turkish coffee?","Türk kahvesi geleneksel olarak neyle hazırlanır?",["A cezve","A wok","A pressure cooker"],["Cezve","Wok tava","Düdüklü tencere"],0,"A cezve is a small pot traditionally used to prepare Turkish coffee.","Cezve, Türk kahvesi hazırlamak için kullanılan küçük bir kaptır."],
+["TR","What is common before entering many Turkish homes?","Birçok Türk evine girmeden önce ne yapılır?",["Remove outdoor shoes","Keep muddy shoes on","Wear a hat indoors"],["Dışarıdaki ayakkabıları çıkarmak","Kirli ayakkabıları giymeye devam etmek","İçeride şapka takmak"],0,"Removing outdoor shoes is common in many households.","Birçok evde dışarıdaki ayakkabılar çıkarılır."],
+["TR","Which activity is often part of Turkish hospitality?","Türk misafirperverliğinin parçası olan etkinlik hangisidir?",["Offering refreshments","Ignoring guests","Avoiding conversation"],["İkramda bulunmak","Misafirleri görmezden gelmek","Sohbetten kaçınmak"],0,"Offering refreshments is common in many Turkish homes.","Birçok Türk evinde misafire ikramda bulunulur."],
 
-{id:"br1",country:"BR",category:"communication",flag:"🇧🇷",title:{en:"Brazilian Social Life",tr:"Brezilya'da Sosyal Yaşam"},description:{en:"Social interaction can be warm and expressive, although customs differ by region and context.",tr:"Sosyal iletişim sıcak ve dışavurumcu olabilir; ancak alışkanlıklar bölgeye ve ortama göre değişir."}},
-{id:"br2",country:"BR",category:"food",flag:"🇧🇷",title:{en:"The Brazilian Churrasco",tr:"Brezilya Churrasco Geleneği"},description:{en:"Churrasco is a popular barbecue tradition, often associated with social gatherings.",tr:"Churrasco, sıklıkla sosyal buluşmalarla ilişkilendirilen popüler bir barbekü geleneğidir."}},
-{id:"br3",country:"BR",category:"daily",flag:"🇧🇷",title:{en:"Beach Culture",tr:"Plaj Kültürü"},description:{en:"Beaches are important social spaces in many Brazilian coastal cities, with different local habits and activities.",tr:"Brezilya'nın birçok sahil kentinde plajlar önemli sosyal alanlardır. Alışkanlıklar ve aktiviteler yerel olarak değişir."}},
-{id:"br4",country:"BR",category:"tradition",flag:"🇧🇷",title:{en:"The Celebration of Festa Junina",tr:"Festa Junina Kutlamaları"},description:{en:"Festa Junina is a traditional June celebration featuring music, dancing, food and regional customs.",tr:"Festa Junina; müzik, dans, yemekler ve bölgesel geleneklerin yer aldığı geleneksel haziran kutlamasıdır."}},
-{id:"br5",country:"BR",category:"food",flag:"🇧🇷",title:{en:"A Taste of Feijoada",tr:"Feijoada'nın Tadı"},description:{en:"Feijoada is a well-known Brazilian dish made with beans and meat, often served with rice and accompaniments.",tr:"Feijoada, fasulye ve etle hazırlanan, genellikle pilav ve çeşitli eşlikçilerle sunulan tanınmış bir Brezilya yemeğidir."}}
+["KR","What greeting gesture is common in formal South Korean settings?","Güney Kore'de resmi ortamlarda hangi selamlaşma hareketi yaygındır?",["A slight bow","A dance","A whistle"],["Hafifçe eğilmek","Dans etmek","Islık çalmak"],0,"A slight bow can be used to show respect.","Hafifçe eğilmek saygı göstermek için kullanılabilir."],
+["KR","What are banchan?","Banchan nedir?",["Shared side dishes","A type of shoe","A greeting"],["Paylaşılan yan yemekler","Bir ayakkabı türü","Bir selamlaşma"],0,"Banchan are side dishes served with Korean meals.","Banchan, Kore yemeklerinin yanında sunulan küçük yemeklerdir."],
+["KR","What can using both hands when giving something express?","Bir şeyi iki elle vermek neyi ifade edebilir?",["Respect","Disapproval","Impatience"],["Saygı","Onaylamama","Sabırsızlık"],0,"Using both hands can express respect in formal situations.","İki el kullanmak resmi durumlarda saygı ifade edebilir."],
+["KR","What is Seollal?","Seollal nedir?",["Korean Lunar New Year","A summer beach festival","A coffee ceremony"],["Kore Ay Yeni Yılı","Bir yaz plaj festivali","Kahve töreni"],0,"Seollal is the Korean Lunar New Year.","Seollal, Kore Ay Yeni Yılı'dır."],
+["KR","What is generally done with shoes before entering a Korean home?","Kore evine girmeden önce ayakkabılarla genellikle ne yapılır?",["They are removed","They are polished indoors","They are exchanged"],["Çıkarılır","Evin içinde parlatılır","Değiştirilir"],0,"Shoes are generally removed before entering homes.","Evlerin içine girmeden önce genellikle ayakkabılar çıkarılır."],
+
+["BR","What is churrasco?","Churrasco nedir?",["A barbecue tradition","A musical instrument","A type of dance shoe"],["Bir barbekü geleneği","Bir müzik aleti","Bir dans ayakkabısı"],0,"Churrasco is a popular Brazilian barbecue tradition.","Churrasco, Brezilya'da popüler bir barbekü geleneğidir."],
+["BR","What is feijoada mainly made with?","Feijoada temel olarak hangi malzemeyle hazırlanır?",["Beans","Rice only","Potatoes only"],["Fasulye","Sadece pirinç","Sadece patates"],0,"Feijoada is a well-known Brazilian bean-based dish.","Feijoada, fasulye temelli tanınmış bir Brezilya yemeğidir."],
+["BR","What is Festa Junina associated with?","Festa Junina neyle ilişkilidir?",["June celebrations","Winter skiing","New Year fireworks only"],["Haziran kutlamaları","Kış kayağı","Sadece yılbaşı havai fişekleri"],0,"Festa Junina is a traditional celebration held in June.","Festa Junina, haziran ayında düzenlenen geleneksel bir kutlamadır."],
+["BR","What role do beaches play in many Brazilian coastal cities?","Brezilya'nın birçok sahil kentinde plajların rolü nedir?",["Important social spaces","Industrial offices","Underground stations"],["Önemli sosyal alanlar","Sanayi ofisleri","Metro istasyonları"],0,"Beaches are important places for recreation and social life.","Plajlar dinlenme ve sosyal yaşam için önemli alanlardır."],
+["BR","What is a common feature of Brazilian social interaction in some contexts?","Bazı bağlamlarda Brezilya sosyal iletişiminin bir özelliği nedir?",["Warm and expressive interaction","No conversation","Only written communication"],["Sıcak ve dışavurumcu iletişim","Hiç konuşmamak","Sadece yazılı iletişim"],0,"Social interaction can be warm and expressive, though customs vary.","Sosyal iletişim sıcak ve dışavurumcu olabilir; alışkanlıklar değişebilir."]
 ];
 
-const questions=[
-{id:"q1",country:"JP",question:{en:"What should you generally do before entering a Japanese home?",tr:"Japonya'da bir eve girmeden önce genellikle ne yapmalısın?"},options:{en:["Remove your shoes","Clap your hands","Wear outdoor shoes"],tr:["Ayakkabılarını çıkarmalısın","Ellerini çırpmalısın","Dışarıdaki ayakkabılarını giymelisin"]},correct:0,explanation:{en:"Shoes are generally removed at the genkan, the entrance area.",tr:"Ayakkabılar genellikle genkan adı verilen giriş bölümünde çıkarılır."}},
-{id:"q2",country:"TR",question:{en:"Which drink is commonly offered to guests in Türkiye?",tr:"Türkiye'de misafirlere sıklıkla hangi içecek ikram edilir?"},options:{en:["Tea","Lemonade only","Coffee only"],tr:["Çay","Sadece limonata","Sadece kahve"]},correct:0,explanation:{en:"Tea is a common part of hospitality in many Turkish households.",tr:"Çay, birçok Türk evinde misafirperverliğin önemli bir parçasıdır."}},
-{id:"q3",country:"IT",question:{en:"Which coffee is commonly ordered at an Italian bar?",tr:"İtalya'da bir barda yaygın olarak hangi kahve sipariş edilir?"},options:{en:["Espresso","Large milkshake","Iced smoothie"],tr:["Espresso","Büyük milkshake","Buzlu smoothie"]},correct:0,explanation:{en:"Espresso is a central part of Italian coffee culture.",tr:"Espresso, İtalyan kahve kültürünün önemli bir parçasıdır."}}
-];
+const questions=rawQuestions.map((q,i)=>({
+id:"culture_q_"+(i+1),
+country:q[0],
+question:{en:q[1],tr:q[2]},
+options:{en:q[3],tr:q[4]},
+correct:q[5],
+explanation:{en:q[6],tr:q[7]}
+}));
 
-let lang="en";
+let lang=localStorage.getItem("cs_language")||"en";
 let score=Number(localStorage.getItem("cs_score")||0);
 let completed=JSON.parse(localStorage.getItem("cs_completed")||"[]");
 let saved=JSON.parse(localStorage.getItem("cs_saved")||"[]");
 let currentQuestion=null;
 let currentPage="home";
+let currentCountry="JP";
 let answered=false;
 
 function t(key){return translations[lang][key]||key}
-
+function countryName(c){return lang==="tr"?c.local:c.name}
+function saveData(){
+localStorage.setItem("cs_score",score);
+localStorage.setItem("cs_completed",JSON.stringify(completed));
+localStorage.setItem("cs_saved",JSON.stringify(saved));
+}
 function changeLanguage(value){
 lang=value;
+localStorage.setItem("cs_language",lang);
 document.documentElement.lang=lang;
-document.getElementById("language").value=lang;
 updateNavigation();
 renderCurrentPage();
 }
-
 function updateNavigation(){
 document.getElementById("navHome").textContent=t("discover");
 document.getElementById("navCountries").textContent=t("countries");
@@ -284,44 +241,6 @@ document.getElementById("navChallenges").textContent=t("challenges");
 document.getElementById("navSaved").textContent=t("saved");
 document.getElementById("navProfile").textContent=t("profile");
 }
-
-function countryName(c){return lang==="tr"?c.local:c.name}
-
-function renderCountries(){
-return `<div class="section-title"><h2>${t("countries")}</h2></div>
-<div class="countries">${countries.map(c=>`
-<button class="country" onclick="openCountry('${c.id}')">
-<div class="flag">${c.flag}</div>
-<strong>${countryName(c)}</strong>
-<small>${lang==="tr"?c.descTr:c.desc}</small>
-</button>`).join("")}</div>`;
-}
-
-function renderHome(){
-document.getElementById("app").innerHTML=`
-<div class="eyebrow">GLOBAL CULTURAL DISCOVERY</div>
-<h1>${t("welcome")}</h1>
-<p class="subtitle">${t("intro")}</p>
-<div class="hero">
-<div class="symbol">🇯🇵</div>
-<div class="eyebrow">${t("today")}</div>
-<h2>${t("featured")}</h2>
-<button class="primary" onclick="openCountry('JP')">${t("start")}</button>
-</div>
-<div class="section-title">
-<h2>${t("countries")}</h2><span>05 COUNTRIES</span>
-</div>
-<div class="countries">${countries.map(c=>`
-<button class="country" onclick="openCountry('${c.id}')">
-<div class="flag">${c.flag}</div>
-<strong>${countryName(c)}</strong>
-<small>${lang==="tr"?c.descTr:c.desc}</small>
-</button>`).join("")}</div>
-<div class="section-title"><h2>${t("popular")}</h2></div>
-${renderDiscoveries(discoveries.slice(0,4))}
-`;
-}
-
 function renderDiscoveries(items){
 return items.map(d=>`
 <div class="card">
@@ -333,159 +252,164 @@ ${saved.includes(d.id)?t("unsave"):t("save")}
 </button>
 </div>`).join("");
 }
-
+function renderCountries(){
+return `<div class="section-title"><h2>${t("countries")}</h2></div>
+<div class="countries">${countries.map(c=>`
+<button class="country" onclick="openCountry('${c.id}')">
+<div class="flag">${c.flag}</div>
+<strong>${countryName(c)}</strong>
+<small>${lang==="tr"?c.descTr:c.desc}</small>
+</button>`).join("")}</div>`;
+}
+function renderHome(){
+document.getElementById("app").innerHTML=`
+<div class="eyebrow">GLOBAL CULTURAL DISCOVERY</div>
+<h1>${t("welcome")}</h1>
+<p class="subtitle">${t("intro")}</p>
+<div class="hero">
+<div class="symbol">🇯🇵</div>
+<div class="eyebrow">${t("today")}</div>
+<h2>${t("featured")}</h2>
+<button class="primary" onclick="openCountry('JP')">${t("start")}</button>
+</div>
+<div class="section-title"><h2>${t("countries")}</h2><span>05 COUNTRIES</span></div>
+${renderCountries()}
+<div class="section-title"><h2>${t("popular")}</h2></div>
+${renderDiscoveries(discoveries.slice(0,4))}`;
+}
 function openCountry(id){
 currentPage="country";
+currentCountry=id;
 const c=countries.find(x=>x.id===id);
 const items=discoveries.filter(d=>d.country===id);
 document.getElementById("app").innerHTML=`
-<div class="eyebrow">${t("selectCountry")}</div>
+<div class="eyebrow">${t("countries")}</div>
 <h1>${c.flag} ${countryName(c)}</h1>
 <p class="subtitle">${lang==="tr"?c.descTr:c.desc}</p>
-<div class="section-title">
-<h2>${t("popular")}</h2>
-<span>${items.length} ${t("discoveryCount")}</span>
-</div>
+<div class="section-title"><h2>${t("popular")}</h2><span>${items.length}</span></div>
 ${renderDiscoveries(items)}
 <button class="secondary" onclick="showPage('countries')">← ${t("back")}</button>`;
 }
-
 function renderChallenges(){
+const remaining=questions.filter(q=>!completed.includes(q.id));
 document.getElementById("app").innerHTML=`
 <div class="eyebrow">INTERACTIVE LEARNING</div>
 <h1>${t("challenges")}</h1>
-<div class="card">
-<div class="tag">★ ${t("score")}</div>
-<h2>${score}</h2>
-<p>${t("completed")}: ${completed.length}</p>
+<div class="stat">
+<div class="card"><div class="tag">${t("score")}</div><h2>${score}</h2></div>
+<div class="card"><div class="tag">${t("completed")}</div><h2>${completed.length}/${questions.length}</h2></div>
 </div>
-${questions.filter(q=>!completed.includes(q.id)).map(q=>`
-<div class="card">
-<div class="tag">${countries.find(c=>c.id===q.country).flag}</div>
-<h3>${q.question[lang]}</h3>
-<button class="primary" onclick="startQuestion('${q.id}')">${t("start")}</button>
-</div>`).join("")}
-${questions.every(q=>completed.includes(q.id))?`<p>${t("noQuestions")}</p>`:""}`;
+<div class="progress"><div style="width:${completed.length/questions.length*100}%"></div></div>
+<div class="section-title"><h2>${t("questions")}</h2><span>${remaining.length} ${t("remaining")}</span></div>
+${countries.map(c=>{
+const list=questions.filter(q=>q.country===c.id);
+const done=list.filter(q=>completed.includes(q.id)).length;
+return `<div class="card">
+<div class="tag">${c.flag} ${countryName(c)}</div>
+<h3>${done}/${list.length}</h3>
+<div class="progress"><div style="width:${done/list.length*100}%"></div></div>
+${list.filter(q=>!completed.includes(q.id)).map(q=>`
+<button class="secondary" onclick="startQuestion('${q.id}')">
+${q.question[lang]}
+</button>`).join("")}
+</div>`;
+}).join("")}
+${remaining.length===0?`<div class="card"><h3>${t("noQuestions")}</h3><button class="secondary" onclick="resetChallenges()">${lang==="tr"?"Testleri yeniden başlat":"Restart challenges"}</button></div>`:""}`;
 }
-
 function startQuestion(id){
 currentQuestion=questions.find(q=>q.id===id);
 answered=false;
 currentPage="question";
 renderQuestion();
 }
-
 function renderQuestion(){
 const q=currentQuestion;
 document.getElementById("app").innerHTML=`
 <div class="eyebrow">CULTURAL CHALLENGE</div>
-<div class="progress">
-<div style="width:${completed.length/questions.length*100}%"></div>
-</div>
+<div class="progress"><div style="width:${completed.length/questions.length*100}%"></div></div>
 <h1>${q.question[lang]}</h1>
 ${q.options[lang].map((o,i)=>`
 <button class="answer" onclick="checkAnswer(${i})">${o}</button>`).join("")}
-<div id="feedback"></div>`;
+<div id="feedback"></div>
+<button class="secondary" onclick="showPage('challenges')">← ${t("back")}</button>`;
 }
-
 function checkAnswer(index){
 if(answered)return;
 answered=true;
 const q=currentQuestion;
 const correct=index===q.correct;
-
-if(correct){
-score+=10;
-localStorage.setItem("cs_score",score);
-}
-
-if(!completed.includes(q.id)){
-completed.push(q.id);
-localStorage.setItem("cs_completed",JSON.stringify(completed));
-}
-
+if(correct)score+=10;
+if(!completed.includes(q.id))completed.push(q.id);
+saveData();
 document.querySelectorAll(".answer").forEach((button,i)=>{
 if(i===q.correct)button.classList.add("correct");
 else if(i===index)button.classList.add("wrong");
 });
-
 document.getElementById("feedback").innerHTML=`
 <div class="card">
 <h3>${correct?t("correct"):t("wrong")}</h3>
+<div class="tag">${t("explanation")}</div>
 <p>${q.explanation[lang]}</p>
 <p>+${correct?10:0} ${t("score")}</p>
 <button class="primary" onclick="showPage('challenges')">${t("next")}</button>
 </div>`;
 }
-
-function toggleSaved(id){
-if(saved.includes(id)){
-saved=saved.filter(x=>x!==id);
-}else{
-saved.push(id);
+function resetChallenges(){
+if(!confirm(lang==="tr"?"Test ilerlemesini sıfırlamak istiyor musun?":"Reset all challenge progress?"))return;
+completed=[];
+score=0;
+saveData();
+renderChallenges();
 }
-localStorage.setItem("cs_saved",JSON.stringify(saved));
+function toggleSaved(id){
+if(saved.includes(id))saved=saved.filter(x=>x!==id);
+else saved.push(id);
+saveData();
 renderCurrentPage();
 }
-
 function renderSaved(){
 const items=discoveries.filter(d=>saved.includes(d.id));
 document.getElementById("app").innerHTML=`
 <h1>${t("saved")}</h1>
 ${items.length?renderDiscoveries(items):`<p class="muted">${t("empty")}</p>`}`;
 }
-
 function renderProfile(){
+const correctCount=score/10;
 document.getElementById("app").innerHTML=`
 <div class="eyebrow">YOUR CULTURE JOURNEY</div>
 <h1>${t("profile")}</h1>
-<div class="card">
-<div class="tag">${t("score")}</div>
-<h1>${score}</h1>
-<p>${t("completed")}: ${completed.length}</p>
+<div class="stat">
+<div class="card"><div class="tag">${t("score")}</div><h2>${score}</h2></div>
+<div class="card"><div class="tag">${t("completed")}</div><h2>${completed.length}/${questions.length}</h2></div>
+</div>
+<div class="card" style="margin-top:13px">
+<h3>${t("progress")}</h3>
+<div class="progress"><div style="width:${completed.length/questions.length*100}%"></div></div>
+<p>${t("total")}: ${questions.length}</p>
+<p>${t("accuracy")}: ${correctCount}</p>
+<p>${t("saved")}: ${saved.length}</p>
 </div>
 <div class="card">
 <h3>${t("countries")}</h3>
-<p>5 ${lang==="tr"?"ülke":"countries"} · ${discoveries.length} ${t("discoveryCount")}</p>
+<p>5 ${lang==="tr"?"ülke":"countries"} · ${discoveries.length} ${lang==="tr"?"keşif":"discoveries"}</p>
 </div>`;
 }
-
-function renderCurrentPage(){
-if(currentPage==="home")renderHome();
-else if(currentPage==="countries"){
-document.getElementById("app").innerHTML=renderCountries();
-}else if(currentPage==="challenges")renderChallenges();
-else if(currentPage==="saved")renderSaved();
-else if(currentPage==="profile")renderProfile();
-else if(currentPage==="country"){
-const match=discoveries.find(d=>d.country===lastCountry);
-if(match)openCountry(lastCountry);
-else renderHome();
-}else if(currentPage==="question"&&currentQuestion){
-renderQuestion();
-}else renderHome();
-}
-
-let lastCountry="JP";
-
 function showPage(page,button){
 currentPage=page;
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
-
-if(page==="home")renderHome();
-if(page==="countries")document.getElementById("app").innerHTML=renderCountries();
-if(page==="challenges")renderChallenges();
-if(page==="saved")renderSaved();
-if(page==="profile")renderProfile();
+renderCurrentPage();
 }
-
-const originalOpenCountry=openCountry;
-openCountry=function(id){
-lastCountry=id;
-originalOpenCountry(id);
-};
-
+function renderCurrentPage(){
+if(currentPage==="home")renderHome();
+else if(currentPage==="countries")document.getElementById("app").innerHTML=renderCountries();
+else if(currentPage==="country")openCountry(currentCountry);
+else if(currentPage==="challenges")renderChallenges();
+else if(currentPage==="question"&&currentQuestion)renderQuestion();
+else if(currentPage==="saved")renderSaved();
+else if(currentPage==="profile")renderProfile();
+else renderHome();
+}
 document.getElementById("language").value=lang;
 updateNavigation();
 renderHome();

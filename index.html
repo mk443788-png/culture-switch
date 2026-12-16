@@ -5,11 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10151e">
-<title>CULTURE SWITCH 1.4.1</title>
+<title>CULTURE SWITCH 1.5</title>
 <style>
-:root {
+:root{
  --bg:#10151e;--panel:#192330;--panel2:#233142;
- --text:#f4f1e9;--muted:#a4afbb;--gold:#d9b56d;--line:#334151;
+ --text:#f4f1e9;--muted:#a4afbb;--gold:#d9b56d;
+ --line:#334151;--green:#75c69b;
 }
 *{box-sizing:border-box}
 body{
@@ -63,7 +64,6 @@ p{color:var(--muted);line-height:1.6}
 .country strong{display:block;margin:7px 0}
 .country small{color:var(--muted)}
 .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.space{justify-content:space-between}
 .stat{
  background:var(--panel);border:1px solid var(--line);
  border-radius:13px;padding:13px;flex:1;min-width:100px;color:var(--muted);
@@ -91,16 +91,19 @@ nav{
 }
 .navbtn span{font-size:19px}
 .navbtn.active{color:var(--gold)}
+.tag{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:var(--panel2);color:var(--gold);font-size:11px;
+}
+.empty{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:380px){
- .navbtn{font-size:9px}
- .navbtn span{font-size:17px}
+ .navbtn{font-size:9px}.navbtn span{font-size:17px}
  main{padding:0 12px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-
 <header>
  <div class="logo">CULTURE <span>SWITCH</span></div>
  <button class="lang" id="langBtn" onclick="changeLanguage()">EN</button>
@@ -118,25 +121,17 @@ nav{
 
 <nav>
  <div class="navinner">
-  <button class="navbtn active" data-page="discover" onclick="show('discover')">
-   <span>✦</span><label id="navDiscover">Discover</label>
-  </button>
-  <button class="navbtn" data-page="countries" onclick="show('countries')">
-   <span>🌍</span><label id="navCountries">Countries</label>
-  </button>
-  <button class="navbtn" data-page="compare" onclick="show('compare')">
-   <span>⚖️</span><label id="navCompare">Compare</label>
-  </button>
-  <button class="navbtn" data-page="saved" onclick="show('saved')">
-   <span>♡</span><label id="navSaved">Saved</label>
-  </button>
-  <button class="navbtn" data-page="profile" onclick="show('profile')">
-   <span>◉</span><label id="navProfile">Profile</label>
-  </button>
+  <button class="navbtn active" data-page="discover" onclick="show('discover')"><span>✦</span><label id="navDiscover"></label></button>
+  <button class="navbtn" data-page="countries" onclick="show('countries')"><span>🌍</span><label id="navCountries"></label></button>
+  <button class="navbtn" data-page="compare" onclick="show('compare')"><span>⚖️</span><label id="navCompare"></label></button>
+  <button class="navbtn" data-page="saved" onclick="show('saved')"><span>♡</span><label id="navSaved"></label></button>
+  <button class="navbtn" data-page="profile" onclick="show('profile')"><span>◉</span><label id="navProfile"></label></button>
  </div>
 </nav>
 
 <script>
+const languages=["en","tr","es","fr","de","ja"];
+
 const countries=[
  {id:"JP",flag:"🇯🇵",names:["Japan","Japonya","Japón","Japon","Japan","日本"]},
  {id:"IT",flag:"🇮🇹",names:["Italy","İtalya","Italia","Italie","Italien","イタリア"]},
@@ -160,93 +155,312 @@ const countries=[
  {id:"SE",flag:"🇸🇪",names:["Sweden","İsveç","Suecia","Suède","Schweden","スウェーデン"]}
 ];
 
-const translations={
+const ui={
 en:{
+discover:"Discover",countries:"Countries",compare:"Compare",saved:"Saved",profile:"Profile",
 welcome:"Explore the world, one culture at a time.",today:"TODAY'S DISCOVERY",
-discover:"Discover",countries:"Countries",compare:"Compare",saved:"Saved",
-profile:"Profile",save:"Save",remove:"Remove",all:"Explore cultures",
-points:"Points",streak:"Day streak",choose:"Choose two countries",
-compareBtn:"Compare",savedTitle:"Your saved discoveries",
-empty:"Nothing saved yet.",progress:"Your journey",
-discoveries:"Discoveries",view:"Explore",count:"discoveries",
-countryIntro:"Discover cultural traditions and everyday life.",
-same:"Please select two different countries.",
-disclaimer:"These are introductory examples, not rules that apply to every person."
+all:"Authentic cultural discoveries",save:"Save",remove:"Remove",view:"Explore",
+count:"discoveries",points:"Points",streak:"Day streak",savedTitle:"Your saved discoveries",
+empty:"Nothing saved yet.",journey:"Your cultural journey",viewed:"Discoveries viewed",
+choose:"Choose two countries",compareBtn:"Compare cultures",same:"Choose two different countries.",
+coming:"More cultural discoveries coming soon.",category:"Category",
+disclaimer:"Cultural practices vary by region, generation and individual. These examples are not universal rules.",
+categories:["Traditions","Food culture","Social customs","Festivals","Daily life"]
 },
 tr:{
+discover:"Keşfet",countries:"Ülkeler",compare:"Karşılaştır",saved:"Kaydedilenler",profile:"Profil",
 welcome:"Dünyayı kültür kültür keşfet.",today:"GÜNÜN KEŞFİ",
-discover:"Keşfet",countries:"Ülkeler",compare:"Karşılaştır",
-saved:"Kaydedilenler",profile:"Profil",save:"Kaydet",remove:"Kaldır",
-all:"Kültürleri keşfet",points:"Puan",streak:"Günlük seri",
-choose:"İki ülke seç",compareBtn:"Karşılaştır",
-savedTitle:"Kaydedilen keşiflerin",empty:"Henüz kayıt yok.",
-progress:"Kültür yolculuğun",discoveries:"Keşifler",view:"İncele",
-count:"keşif",countryIntro:"Kültürel gelenekleri ve günlük yaşamı keşfet.",
-same:"Lütfen farklı iki ülke seç.",disclaimer:"Bunlar genel tanıtım bilgileridir; her birey için geçerli kurallar değildir."
+all:"Gerçek kültürel keşifler",save:"Kaydet",remove:"Kaldır",view:"İncele",
+count:"keşif",points:"Puan",streak:"Günlük seri",savedTitle:"Kaydedilen keşiflerin",
+empty:"Henüz kayıtlı keşif yok.",journey:"Kültür yolculuğun",viewed:"İncelenen keşif",
+choose:"İki ülke seç",compareBtn:"Kültürleri karşılaştır",same:"Birbirinden farklı iki ülke seç.",
+coming:"Diğer ülkelerin kültürel keşifleri yakında eklenecek.",category:"Kategori",
+disclaimer:"Kültürel uygulamalar bölgeye, kuşağa ve kişiye göre değişebilir. Bu örnekler evrensel kurallar değildir.",
+categories:["Gelenekler","Yemek kültürü","Sosyal davranışlar","Festivaller","Günlük yaşam"]
 },
 es:{
+discover:"Descubrir",countries:"Países",compare:"Comparar",saved:"Guardados",profile:"Perfil",
 welcome:"Explora el mundo, una cultura a la vez.",today:"DESCUBRIMIENTO DE HOY",
-discover:"Descubrir",countries:"Países",compare:"Comparar",
-saved:"Guardados",profile:"Perfil",save:"Guardar",remove:"Quitar",
-all:"Explorar culturas",points:"Puntos",streak:"Racha",
-choose:"Elige dos países",compareBtn:"Comparar",
-savedTitle:"Tus descubrimientos",empty:"Todavía no hay guardados.",
-progress:"Tu recorrido",discoveries:"Descubrimientos",view:"Explorar",
-count:"descubrimientos",countryIntro:"Descubre las tradiciones culturales y la vida cotidiana.",
-same:"Selecciona dos países diferentes.",disclaimer:"Son ejemplos introductorios, no reglas para todas las personas."
+all:"Descubrimientos culturales",save:"Guardar",remove:"Quitar",view:"Explorar",
+count:"descubrimientos",points:"Puntos",streak:"Racha",savedTitle:"Tus descubrimientos",
+empty:"Todavía no hay guardados.",journey:"Tu recorrido cultural",viewed:"Descubrimientos vistos",
+choose:"Elige dos países",compareBtn:"Comparar culturas",same:"Elige dos países diferentes.",
+coming:"Próximamente habrá más descubrimientos culturales.",category:"Categoría",
+disclaimer:"Las prácticas culturales varían según la región, la generación y cada persona. Estos ejemplos no son reglas universales.",
+categories:["Tradiciones","Gastronomía","Costumbres sociales","Festivales","Vida cotidiana"]
 },
 fr:{
+discover:"Découvrir",countries:"Pays",compare:"Comparer",saved:"Favoris",profile:"Profil",
 welcome:"Explorez le monde, une culture à la fois.",today:"DÉCOUVERTE DU JOUR",
-discover:"Découvrir",countries:"Pays",compare:"Comparer",
-saved:"Favoris",profile:"Profil",save:"Enregistrer",remove:"Retirer",
-all:"Explorer les cultures",points:"Points",streak:"Série",
-choose:"Choisissez deux pays",compareBtn:"Comparer",
-savedTitle:"Vos découvertes",empty:"Aucun favori pour le moment.",
-progress:"Votre parcours",discoveries:"Découvertes",view:"Explorer",
-count:"découvertes",countryIntro:"Découvrez les traditions et la vie quotidienne.",
-same:"Choisissez deux pays différents.",disclaimer:"Ce sont des exemples généraux, pas des règles universelles."
+all:"Découvertes culturelles",save:"Enregistrer",remove:"Retirer",view:"Explorer",
+count:"découvertes",points:"Points",streak:"Série",savedTitle:"Vos découvertes",
+empty:"Aucun favori pour le moment.",journey:"Votre parcours culturel",viewed:"Découvertes consultées",
+choose:"Choisissez deux pays",compareBtn:"Comparer les cultures",same:"Choisissez deux pays différents.",
+coming:"D'autres découvertes culturelles arrivent bientôt.",category:"Catégorie",
+disclaimer:"Les pratiques culturelles varient selon la région, la génération et les personnes. Ces exemples ne sont pas des règles universelles.",
+categories:["Traditions","Cuisine","Usages sociaux","Festivals","Vie quotidienne"]
 },
 de:{
+discover:"Entdecken",countries:"Länder",compare:"Vergleichen",saved:"Gespeichert",profile:"Profil",
 welcome:"Entdecke die Welt, eine Kultur nach der anderen.",today:"ENTDECKUNG DES TAGES",
-discover:"Entdecken",countries:"Länder",compare:"Vergleichen",
-saved:"Gespeichert",profile:"Profil",save:"Speichern",remove:"Entfernen",
-all:"Kulturen entdecken",points:"Punkte",streak:"Serie",
-choose:"Wähle zwei Länder",compareBtn:"Vergleichen",
-savedTitle:"Deine Entdeckungen",empty:"Noch nichts gespeichert.",
-progress:"Deine Reise",discoveries:"Entdeckungen",view:"Entdecken",
-count:"Entdeckungen",countryIntro:"Entdecke kulturelle Traditionen und den Alltag.",
-same:"Bitte wähle zwei verschiedene Länder.",disclaimer:"Dies sind allgemeine Beispiele, keine universellen Regeln."
+all:"Kulturelle Entdeckungen",save:"Speichern",remove:"Entfernen",view:"Entdecken",
+count:"Entdeckungen",points:"Punkte",streak:"Serie",savedTitle:"Deine Entdeckungen",
+empty:"Noch nichts gespeichert.",journey:"Deine Kulturreise",viewed:"Angesehene Entdeckungen",
+choose:"Wähle zwei Länder",compareBtn:"Kulturen vergleichen",same:"Bitte wähle zwei verschiedene Länder.",
+coming:"Weitere kulturelle Entdeckungen folgen bald.",category:"Kategorie",
+disclaimer:"Kulturelle Praktiken unterscheiden sich je nach Region, Generation und Person. Diese Beispiele sind keine allgemeingültigen Regeln.",
+categories:["Traditionen","Esskultur","Soziale Bräuche","Feste","Alltag"]
 },
 ja:{
+discover:"発見",countries:"国",compare:"比較",saved:"保存済み",profile:"プロフィール",
 welcome:"文化を通じて世界を発見しよう。",today:"今日の発見",
-discover:"発見",countries:"国",compare:"比較",
-saved:"保存済み",profile:"プロフィール",save:"保存",remove:"削除",
-all:"文化を探す",points:"ポイント",streak:"連続日数",
-choose:"2つの国を選択",compareBtn:"比較する",
-savedTitle:"保存した発見",empty:"保存はまだありません。",
-progress:"あなたの旅",discoveries:"発見",view:"見る",
-count:"件の発見",countryIntro:"文化や日常生活を発見しましょう。",
-same:"異なる2つの国を選択してください。",disclaimer:"これは一般的な紹介であり、すべての人に当てはまる規則ではありません。"
+all:"文化の発見",save:"保存",remove:"削除",view:"詳しく見る",
+count:"件の発見",points:"ポイント",streak:"連続日数",savedTitle:"保存した発見",
+empty:"保存した項目はありません。",journey:"文化の旅",viewed:"閲覧した発見",
+choose:"2つの国を選択",compareBtn:"文化を比較",same:"異なる2つの国を選んでください。",
+coming:"他の国の文化情報も近日公開予定です。",category:"カテゴリー",
+disclaimer:"文化的な習慣は地域、世代、個人によって異なります。これらは普遍的な規則ではありません。",
+categories:["伝統","食文化","社会的習慣","祭り","日常生活"]
 }
 };
 
-const topics=[
-["Greetings","Respectful greetings vary across cultures.","Saygılı selamlaşma biçimleri kültürlere göre değişir.","Los saludos respetuosos varían según las culturas.","Les salutations respectueuses varient selon les cultures.","Respektvolle Begrüßungen unterscheiden sich je nach Kultur.","丁寧な挨拶の方法は文化によって異なります。"],
-["Hospitality","Hospitality is expressed in different ways.","Misafirperverlik farklı şekillerde gösterilir.","La hospitalidad se expresa de distintas maneras.","L'hospitalité s'exprime de différentes façons.","Gastfreundschaft zeigt sich auf unterschiedliche Weise.","おもてなしの形は文化によって異なります。"],
-["Food traditions","Food traditions reflect local history and ingredients.","Yemek gelenekleri yerel tarihi ve malzemeleri yansıtır.","Las tradiciones culinarias reflejan la historia local.","Les traditions culinaires reflètent l'histoire locale.","Esskultur spiegelt die lokale Geschichte wider.","食文化は地域の歴史を反映します。"],
-["Festivals","Festivals bring communities together.","Festivaller toplulukları bir araya getirir.","Los festivales reúnen a las comunidades.","Les festivals rassemblent les communautés.","Feste bringen Gemeinschaften zusammen.","祭りは地域の人々を結びつけます。"],
-["Family life","Family traditions vary across societies.","Aile gelenekleri toplumlara göre değişir.","Las tradiciones familiares varían según la sociedad.","Les traditions familiales varient selon les sociétés.","Familientraditionen unterscheiden sich je nach Gesellschaft.","家族の伝統は社会によって異なります。"]
+/*
+ Each discovery contains:
+ ID, country ID, category index,
+ titles in EN/TR/ES/FR/DE/JA,
+ descriptions in EN/TR/ES/FR/DE/JA.
+*/
+const facts=[
+["JP",0,
+["The bow","Eğilerek selamlaşma","La reverencia","L'inclination","Die Verbeugung","お辞儀"],
+["Bowing is used in many Japanese greetings and formal interactions. The depth and duration can vary with context and relationship.",
+"Japonya'da eğilerek selamlaşma birçok karşılaşmada ve resmî etkileşimde kullanılır. Eğilmenin derecesi ve süresi duruma ve ilişkiye göre değişebilir.",
+"La reverencia se utiliza en muchos saludos e interacciones formales en Japón. Su profundidad y duración dependen del contexto y la relación.",
+"L'inclination est utilisée dans de nombreuses salutations et interactions formelles au Japon. Sa profondeur et sa durée varient selon le contexte et la relation.",
+"Verbeugungen gehören in Japan zu vielen Begrüßungen und formellen Begegnungen. Tiefe und Dauer hängen von Situation und Beziehung ab.",
+"お辞儀は日本の挨拶や正式な場面で使われます。お辞儀の深さや長さは状況や相手との関係によって異なります。"]],
+["JP",1,
+["Washoku and seasonality","Washoku ve mevsimsellik","Washoku y las estaciones","Washoku et les saisons","Washoku und Saisonalität","和食と季節"],
+["Traditional Japanese food culture places importance on seasonal ingredients, balance and presentation. Washoku was inscribed on UNESCO's intangible cultural heritage list in 2013.",
+"Geleneksel Japon yemek kültürü mevsimlik malzemelere, dengeye ve sunuma önem verir. Washoku, 2013 yılında UNESCO Somut Olmayan Kültürel Miras listesine alınmıştır.",
+"La cocina tradicional japonesa valora los ingredientes de temporada, el equilibrio y la presentación. El washoku fue inscrito por la UNESCO en 2013.",
+"La cuisine japonaise traditionnelle accorde de l'importance aux ingrédients de saison, à l'équilibre et à la présentation. Le washoku a été inscrit par l'UNESCO en 2013.",
+"Die traditionelle japanische Esskultur legt Wert auf saisonale Zutaten, Ausgewogenheit und Präsentation. Washoku wurde 2013 in die UNESCO-Liste des immateriellen Kulturerbes aufgenommen.",
+"日本の伝統的な食文化は、旬の食材、バランス、盛り付けを大切にします。和食は2013年にユネスコ無形文化遺産に登録されました。"]],
+["JP",2,
+["Removing shoes indoors","Evde ayakkabıları çıkarmak","Quitarse los zapatos en casa","Retirer ses chaussures à l'intérieur","Schuhe im Haus ausziehen","室内で靴を脱ぐ習慣"],
+["In many Japanese homes, visitors remove outdoor shoes at the entrance, often called the genkan, before stepping into the living area.",
+"Birçok Japon evinde ziyaretçiler, yaşam alanına geçmeden önce genkan adı verilen giriş bölümünde dışarıda giydikleri ayakkabıları çıkarır.",
+"En muchos hogares japoneses, los visitantes se quitan los zapatos en la entrada, llamada genkan, antes de entrar en la zona habitable.",
+"Dans de nombreuses maisons japonaises, les visiteurs retirent leurs chaussures à l'entrée, appelée genkan, avant d'entrer dans les pièces de vie.",
+"In vielen japanischen Haushalten ziehen Gäste am Eingangsbereich, dem Genkan, ihre Straßenschuhe aus, bevor sie den Wohnbereich betreten.",
+"多くの日本の家庭では、来客は玄関で外履きを脱いでから居住空間に入ります。"]],
+["JP",3,
+["Hanami","Hanami","Hanami","Hanami","Hanami","花見"],
+["Hanami is the custom of enjoying flowers, especially cherry blossoms. People gather in parks to appreciate the blossoms, often with food and friends.",
+"Hanami, özellikle kiraz çiçeklerini seyretme geleneğidir. İnsanlar çiçekleri görmek için parklarda, çoğu zaman yiyeceklerle ve arkadaşlarıyla bir araya gelir.",
+"El hanami consiste en disfrutar de las flores, especialmente de los cerezos en flor. La gente se reúne en parques para contemplarlas.",
+"Le hanami consiste à admirer les fleurs, en particulier les cerisiers en fleurs. Les gens se retrouvent dans les parcs pour les contempler.",
+"Hanami ist die Tradition, Blumen und besonders Kirschblüten zu betrachten. Menschen treffen sich dafür häufig in Parks.",
+"花見は、特に桜の花を楽しむ習慣です。人々は公園に集まり、花を眺めながら友人や食事を楽しみます。"]],
+["JP",4,
+["The tea ceremony","Çay seremonisi","La ceremonia del té","La cérémonie du thé","Die Teezeremonie","茶道"],
+["The Japanese tea gathering, often associated with chanoyu, combines the preparation and serving of matcha with hospitality, attention and carefully arranged movements.",
+"Chanoyu ile ilişkilendirilen Japon çay buluşması, matcha hazırlanıp sunulurken misafirperverliği, dikkati ve özenli hareketleri bir araya getirir.",
+"La reunión japonesa del té, asociada al chanoyu, combina la preparación y el servicio del matcha con hospitalidad y atención.",
+"La rencontre japonaise autour du thé, souvent associée au chanoyu, associe la préparation du matcha à l'hospitalité et à l'attention.",
+"Die japanische Teezeremonie, oft mit Chanoyu verbunden, verbindet die Zubereitung und den Service von Matcha mit Gastfreundschaft und Achtsamkeit.",
+"茶の湯では、抹茶を点てて客に出す所作を通じて、もてなしや心配りが大切にされます。"]],
+
+["IT",0,
+["The passeggiata","Passeggiata akşam yürüyüşü","La passeggiata","La passeggiata","Die Passeggiata","パッセジャータ"],
+["In many Italian towns, the passeggiata is an evening stroll through public streets or squares. It can be a relaxed opportunity to see neighbours and socialize.",
+"İtalya'nın birçok kasabasında passeggiata, sokaklarda veya meydanlarda yapılan akşam yürüyüşüdür. Komşularla karşılaşmak ve sosyalleşmek için rahat bir fırsat olabilir.",
+"En muchas localidades italianas, la passeggiata es un paseo vespertino por calles y plazas, una ocasión relajada para encontrarse y conversar.",
+"Dans de nombreuses villes italiennes, la passeggiata est une promenade en soirée dans les rues ou sur les places, propice aux rencontres.",
+"In vielen italienischen Orten ist die Passeggiata ein Abendspaziergang durch Straßen oder Plätze und eine Gelegenheit, Bekannte zu treffen.",
+"イタリアの多くの町では、夕方に通りや広場を散歩するパッセジャータが見られます。近所の人と会話を楽しむ機会にもなります。"]],
+["IT",1,
+["Regional pasta traditions","Bölgesel makarna gelenekleri","Tradiciones regionales de pasta","Traditions régionales des pâtes","Regionale Pastatraditionen","地域ごとのパスタ文化"],
+["Italian pasta shapes and sauces are strongly associated with regional traditions. Different combinations developed around local ingredients and culinary histories.",
+"İtalyan makarna şekilleri ve sosları bölgesel geleneklerle yakından ilişkilidir. Farklı eşleşmeler yerel malzemeler ve yemek tarihi etrafında gelişmiştir.",
+"Las formas de pasta y las salsas italianas están vinculadas a tradiciones regionales y a ingredientes locales.",
+"Les formes de pâtes et les sauces italiennes sont liées aux traditions régionales et aux ingrédients locaux.",
+"Italienische Nudelformen und Saucen sind eng mit regionalen Traditionen und lokalen Zutaten verbunden.",
+"イタリアではパスタの形やソースが地域の伝統と結びついており、地元の食材や食文化の歴史から多様な組み合わせが生まれました。"]],
+["IT",2,
+["The espresso bar","Espresso bar kültürü","La cultura del bar de espresso","La culture du bar à espresso","Die Espresso-Bar","エスプレッソ・バー"],
+["In Italy, many people drink espresso at the counter of a bar. This is a familiar routine, although habits differ by place and individual.",
+"İtalya'da birçok kişi espressoyu bar tezgâhında içer. Bu tanıdık bir günlük alışkanlıktır; ancak tercihler bölgeye ve kişiye göre değişir.",
+"En Italia, muchas personas toman espresso en la barra de un bar. Es una costumbre habitual, aunque varía según el lugar y la persona.",
+"En Italie, beaucoup de personnes boivent leur espresso au comptoir d'un bar. Cette habitude varie toutefois selon les lieux et les personnes.",
+"In Italien trinken viele Menschen ihren Espresso am Tresen einer Bar. Diese Gewohnheit ist verbreitet, aber nicht überall gleich.",
+"イタリアでは、バールのカウンターでエスプレッソを飲む人が多くいます。ただし、習慣は地域や個人によって異なります。"]],
+["IT",3,
+["The Palio of Siena","Siena Palio'su","El Palio de Siena","Le Palio de Sienne","Der Palio von Siena","シエナのパリオ"],
+["The Palio di Siena is a historic horse race held in Siena's central square. It is closely connected to the city's neighbourhood districts, known as contrade.",
+"Siena Palio'su, şehrin merkez meydanında düzenlenen tarihî bir at yarışıdır. Contrade adı verilen mahalle bölgeleriyle yakından bağlantılıdır.",
+"El Palio de Siena es una carrera histórica de caballos en la plaza central de la ciudad, vinculada a sus barrios tradicionales llamados contrade.",
+"Le Palio de Sienne est une course hippique historique organisée sur la place centrale de la ville et liée aux quartiers appelés contrade.",
+"Der Palio von Siena ist ein historisches Pferderennen auf dem zentralen Platz der Stadt. Er ist eng mit den Stadtvierteln, den Contrade, verbunden.",
+"シエナのパリオは、街の中心広場で行われる歴史ある競馬です。コントラーダと呼ばれる地区との結びつきが深い行事です。"]],
+["IT",4,
+["The aperitivo","Aperitivo","El aperitivo","L'aperitivo","Der Aperitivo","アペリティーヴォ"],
+["Aperitivo is a pre-dinner social occasion in Italy. It often involves a drink and small snacks, with customs varying from city to city.",
+"Aperitivo, İtalya'da akşam yemeği öncesinde yapılan sosyal buluşmadır. Genellikle içecek ve küçük atıştırmalıklar içerir; uygulamalar şehirden şehre değişir.",
+"El aperitivo es un encuentro social antes de la cena. Suele incluir una bebida y pequeños aperitivos, con diferencias regionales.",
+"L'aperitivo est un moment convivial avant le dîner. Il comprend souvent une boisson et de petites choses à grignoter.",
+"Der Aperitivo ist ein geselliges Treffen vor dem Abendessen. Oft gehören ein Getränk und kleine Snacks dazu.",
+"アペリティーヴォは夕食前の社交の時間です。飲み物や軽食を楽しむことが多く、地域によって習慣が異なります。"]],
+
+["TR",0,
+["Turkish coffee tradition","Türk kahvesi geleneği","La tradición del café turco","La tradition du café turc","Die Tradition des türkischen Kaffees","トルココーヒーの伝統"],
+["Turkish coffee is prepared by simmering finely ground coffee with water, traditionally in a small pot called a cezve. Its preparation and social traditions are recognized by UNESCO.",
+"Türk kahvesi, ince öğütülmüş kahvenin geleneksel olarak cezve adı verilen küçük bir kapta suyla pişirilmesiyle hazırlanır. Hazırlanışı ve sosyal gelenekleri UNESCO tarafından tanınmıştır.",
+"El café turco se prepara calentando café molido muy fino con agua, tradicionalmente en un recipiente llamado cezve. Su cultura fue reconocida por la UNESCO.",
+"Le café turc est préparé en chauffant du café finement moulu avec de l'eau, traditionnellement dans un petit récipient appelé cezve. Sa tradition est reconnue par l'UNESCO.",
+"Türkischer Kaffee wird aus sehr fein gemahlenem Kaffee und Wasser zubereitet, traditionell in einem kleinen Kännchen namens Cezve. Die Kaffeekultur ist von der UNESCO anerkannt.",
+"トルココーヒーは、細かく挽いたコーヒーと水をジェズヴェという小さな器具で煮出して作ります。その文化はユネスコに認められています。"]],
+["TR",1,
+["The Turkish tea glass","Türk çay bardağı","El vaso de té turco","Le verre à thé turc","Das türkische Teeglas","トルコのチャイグラス"],
+["Turkish tea is commonly served in small, tulip-shaped glasses. The shape allows the colour of the tea to be seen clearly.",
+"Türk çayı çoğunlukla küçük, ince belli bardaklarda servis edilir. Bardağın şekli çayın renginin kolayca görülmesini sağlar.",
+"El té turco suele servirse en vasos pequeños con forma de tulipán, que permiten apreciar el color de la bebida.",
+"Le thé turc est souvent servi dans de petits verres en forme de tulipe, qui permettent d'apprécier sa couleur.",
+"Türkischer Tee wird häufig in kleinen, tulpenförmigen Gläsern serviert, in denen die Farbe des Tees gut sichtbar ist.",
+"トルコの紅茶は、チューリップのような形をした小さなグラスで提供されることがよくあります。"]],
+["TR",2,
+["Hospitality and offering","Misafirperverlik ve ikram","Hospitalidad y ofrecimientos","Hospitalité et partage","Gastfreundschaft und Bewirtung","おもてなしと飲食の提供"],
+["Offering tea, coffee or food to visitors is a familiar expression of hospitality in many Turkish households. The details differ between families and regions.",
+"Birçok Türk evinde misafire çay, kahve veya yiyecek ikram etmek misafirperverliğin tanıdık bir ifadesidir. Ayrıntılar ailelere ve bölgelere göre değişir.",
+"En muchos hogares turcos, ofrecer té, café o comida a las visitas es una expresión habitual de hospitalidad.",
+"Dans de nombreux foyers turcs, offrir du thé, du café ou de la nourriture aux visiteurs est une expression courante de l'hospitalité.",
+"In vielen türkischen Haushalten ist es ein vertrauter Ausdruck der Gastfreundschaft, Gästen Tee, Kaffee oder Essen anzubieten.",
+"多くのトルコの家庭では、訪問客にお茶やコーヒー、食べ物を勧めることがおもてなしの表れです。"]],
+["TR",3,
+["Ramadan Bayramı","Ramazan Bayramı","Ramazan Bayramı","Ramazan Bayramı","Ramazan Bayramı","ラマザン・バイラム"],
+["Ramazan Bayramı follows the month of Ramadan. Family visits, sharing sweets and gathering with relatives are common in many communities.",
+"Ramazan Bayramı, Ramazan ayının ardından gelir. Birçok toplulukta aile ziyaretleri, tatlı ikramı ve akrabalarla buluşma yaygındır.",
+"Ramazan Bayramı llega después del mes de Ramadán. En muchas comunidades son habituales las visitas familiares y compartir dulces.",
+"Le Ramazan Bayramı suit le mois de Ramadan. Dans de nombreuses communautés, les visites familiales et le partage de douceurs sont courants.",
+"Ramazan Bayramı folgt auf den Fastenmonat Ramadan. Familienbesuche und das Teilen von Süßigkeiten sind in vielen Gemeinschaften üblich.",
+"ラマザン・バイラムはラマダン月の後に祝われます。多くの地域で親族を訪問し、お菓子を分かち合います。"]],
+["TR",4,
+["The neighbourhood bakery","Mahalle fırını","La panadería del barrio","La boulangerie de quartier","Die Bäckerei im Viertel","街のパン屋"],
+["Local bakeries are part of everyday life in many Turkish neighbourhoods. Fresh bread, simit and other baked goods are familiar sights, though offerings vary by region.",
+"Yerel fırınlar birçok Türk mahallesinin günlük yaşamında yer alır. Taze ekmek, simit ve diğer unlu mamuller sık görülür; ürünler bölgeye göre değişebilir.",
+"Las panaderías locales forman parte de la vida diaria en muchos barrios turcos. El pan fresco y el simit son productos habituales.",
+"Les boulangeries locales font partie du quotidien de nombreux quartiers turcs. Le pain frais et le simit y sont familiers.",
+"Lokale Bäckereien gehören in vielen türkischen Vierteln zum Alltag. Frisches Brot und Simit sind dort vertraute Produkte.",
+"トルコの多くの地域では、地元のパン屋が日常生活の一部です。焼きたてのパンやシミットがよく見られます。"]],
+
+["KR",0,
+["Honorific speech","Saygı bildiren konuşma biçimleri","El lenguaje honorífico","Le langage honorifique","Höflichkeitsformen","敬語"],
+["Korean speech includes different levels of politeness. Speakers often choose forms based on age, relationship, setting and degree of formality.",
+"Korecede farklı nezaket seviyeleri bulunur. Konuşanlar hitap biçimlerini yaşa, ilişkiye, ortama ve resmiyet derecesine göre seçebilir.",
+"El coreano tiene distintos niveles de cortesía. La elección depende a menudo de la edad, la relación y la situación.",
+"Le coréen comporte différents niveaux de politesse. Le choix dépend souvent de l'âge, de la relation et du contexte.",
+"Im Koreanischen gibt es verschiedene Höflichkeitsstufen. Die Wahl hängt oft von Alter, Beziehung und Situation ab.",
+"韓国語にはさまざまな丁寧さのレベルがあります。年齢や関係、場面に応じて表現を使い分けます。"]],
+["KR",1,
+["Banchan","Banchan","Banchan","Banchan","Banchan","パンチャン"],
+["Banchan are side dishes served with Korean meals. They may include vegetables, kimchi and other small dishes, and the selection varies by meal and household.",
+"Banchan, Kore yemekleriyle sunulan yan yemeklerdir. Sebzeler, kimchi ve başka küçük tabaklar içerebilir; çeşitleri öğüne ve eve göre değişir.",
+"Los banchan son acompañamientos de las comidas coreanas. Pueden incluir verduras, kimchi y otros platos pequeños.",
+"Les banchan sont des petits accompagnements servis avec les repas coréens. Ils peuvent comprendre des légumes, du kimchi et d'autres préparations.",
+"Banchan sind Beilagen zu koreanischen Mahlzeiten. Dazu gehören Gemüse, Kimchi und weitere kleine Gerichte.",
+"パンチャンは韓国料理と一緒に出されるおかずです。野菜やキムチなどが含まれ、内容は食事や家庭によって異なります。"]],
+["KR",2,
+["The two-handed exchange","İki elle alıp verme","El intercambio con ambas manos","L'échange à deux mains","Das Überreichen mit beiden Händen","両手で受け渡す習慣"],
+["In formal or respectful situations in Korea, people may use both hands when giving or receiving an item, especially when interacting with elders.",
+"Kore'de resmî veya saygı gerektiren durumlarda, özellikle yaşça büyük kişilerle etkileşimde bir şeyi verirken veya alırken iki el kullanılabilir.",
+"En situaciones formales o respetuosas en Corea, se pueden usar ambas manos al dar o recibir algo, especialmente ante personas mayores.",
+"Dans les situations formelles ou respectueuses en Corée, on peut utiliser les deux mains pour donner ou recevoir un objet, notamment avec les aînés.",
+"In Korea werden Gegenstände in formellen oder respektvollen Situationen oft mit beiden Händen übergeben oder entgegengenommen, besonders gegenüber älteren Menschen.",
+"韓国では、特に年長者とのやり取りなど、丁寧な場面で物を渡したり受け取ったりするときに両手を使うことがあります。"]],
+["KR",3,
+["Chuseok","Chuseok","Chuseok","Chuseok","Chuseok","秋夕（チュソク）"],
+["Chuseok is a major Korean holiday associated with the harvest season, family gatherings and remembrance of ancestors. Customs vary among families.",
+"Chuseok, hasat dönemi, aile buluşmaları ve ataları anmayla ilişkilendirilen önemli bir Kore bayramıdır. Gelenekler ailelere göre değişir.",
+"Chuseok es una importante festividad coreana relacionada con la cosecha, las reuniones familiares y el recuerdo de los antepasados.",
+"Chuseok est une grande fête coréenne liée aux récoltes, aux réunions familiales et au souvenir des ancêtres.",
+"Chuseok ist ein bedeutender koreanischer Feiertag, der mit der Erntezeit, Familientreffen und dem Gedenken an die Vorfahren verbunden ist.",
+"秋夕（チュソク）は収穫期、家族の集まり、先祖を敬うことに関係する韓国の大きな祝日です。"]],
+["KR",4,
+["Kimchi-making season","Kimchi hazırlama geleneği","La preparación del kimchi","La préparation du kimchi","Die Kimchi-Zubereitung","キムジャン"],
+["Kimjang is the seasonal practice of preparing and sharing kimchi for the colder months. UNESCO recognized kimjang as intangible cultural heritage in 2013.",
+"Kimjang, soğuk aylar için kimchi hazırlama ve paylaşma geleneğidir. UNESCO, kimjang'ı 2013 yılında Somut Olmayan Kültürel Miras olarak tanımıştır.",
+"El kimjang es la práctica estacional de preparar y compartir kimchi para los meses fríos. La UNESCO lo reconoció en 2013.",
+"Le kimjang est la préparation et le partage saisonniers du kimchi pour les mois froids. L'UNESCO l'a reconnu en 2013.",
+"Kimjang bezeichnet das saisonale Zubereiten und Teilen von Kimchi für die kalten Monate. Die UNESCO erkannte es 2013 als immaterielles Kulturerbe an.",
+"キムジャンは、寒い季節に備えてキムチを作り、分け合う季節の習慣です。2013年にユネスコ無形文化遺産に登録されました。"]],
+
+["BR",0,
+["The roda de samba","Roda de samba","La roda de samba","La roda de samba","Die Roda de Samba","ホーダ・ジ・サンバ"],
+["A roda de samba is a gathering where musicians and participants form a circle to play and sing samba. It is a social music tradition found in different Brazilian communities.",
+"Roda de samba, müzisyenlerin ve katılımcıların samba çalıp söylemek için bir daire oluşturduğu buluşmadır. Brezilya'nın farklı topluluklarında görülen sosyal bir müzik geleneğidir.",
+"Una roda de samba es una reunión en la que músicos y participantes forman un círculo para tocar y cantar samba.",
+"Une roda de samba est un rassemblement où musiciens et participants forment un cercle pour jouer et chanter la samba.",
+"Eine Roda de Samba ist ein Treffen, bei dem Musiker und Teilnehmende einen Kreis bilden, um Samba zu spielen und zu singen.",
+"ホーダ・ジ・サンバは、音楽家や参加者が輪になってサンバを演奏し歌う集まりです。"]],
+["BR",1,
+["Feijoada","Feijoada","La feijoada","La feijoada","Feijoada","フェイジョアーダ"],
+["Feijoada is a well-known Brazilian bean stew, commonly prepared with pork or other meats. Recipes and accompaniments vary across households and regions.",
+"Feijoada, genellikle domuz eti veya başka etlerle hazırlanan, Brezilya'nın tanınmış fasulye yemeğidir. Tarifler ve eşlikçiler evlere ve bölgelere göre değişir.",
+"La feijoada es un conocido guiso brasileño de frijoles, que suele prepararse con cerdo u otras carnes. Las recetas varían según la región.",
+"La feijoada est un ragoût brésilien de haricots, souvent préparé avec du porc ou d'autres viandes. Les recettes varient selon les régions.",
+"Feijoada ist ein bekannter brasilianischer Bohneneintopf, der häufig mit Schweinefleisch oder anderem Fleisch zubereitet wird.",
+"フェイジョアーダはブラジルでよく知られる豆の煮込み料理で、豚肉などの肉を使うことがあります。"]],
+["BR",2,
+["The greeting kiss","Selamlaşırken yanaktan öpme","El beso de saludo","Le baiser de salutation","Der Begrüßungskuss","挨拶のキス"],
+["In some Brazilian social settings, people greet friends or acquaintances with a kiss on the cheek. The number of kisses and whether this happens vary by region and relationship.",
+"Brezilya'daki bazı sosyal ortamlarda insanlar arkadaşlarını veya tanıdıklarını yanaktan öperek selamlayabilir. Öpücük sayısı ve bu davranışın kullanımı bölgeye ve ilişkiye göre değişir.",
+"En algunos contextos sociales de Brasil, las personas saludan a amigos o conocidos con un beso en la mejilla. La costumbre varía según la región y la relación.",
+"Dans certains contextes sociaux au Brésil, on salue des amis ou des connaissances par un baiser sur la joue. L'usage varie selon la région et la relation.",
+"In manchen sozialen Situationen in Brasilien begrüßen sich Freunde oder Bekannte mit einem Kuss auf die Wange. Die Gewohnheit variiert je nach Region und Beziehung.",
+"ブラジルの一部の社交の場では、友人や知人に頬へのキスで挨拶することがあります。回数や習慣は地域や関係によって異なります。"]],
+["BR",3,
+["Festa Junina","Festa Junina","Festa Junina","Festa Junina","Festa Junina","フェスタ・ジュニーナ"],
+["Festas Juninas are June celebrations with regional music, dancing, food and decorations. They are associated with the feast days of Catholic saints and have many local variations.",
+"Festa Junina, haziran ayında müzik, dans, yemek ve süslemelerle kutlanan etkinliklerdir. Katolik azizlerinin yortu günleriyle bağlantılıdır ve yerel çeşitlilik gösterir.",
+"Las Festas Juninas son celebraciones de junio con música, bailes, comida y decoraciones regionales, vinculadas a las festividades de santos católicos.",
+"Les Festas Juninas sont des fêtes de juin avec musique, danses, nourriture et décorations régionales, liées aux fêtes de saints catholiques.",
+"Festas Juninas sind Juni-Feiern mit regionaler Musik, Tanz, Essen und Dekorationen. Sie stehen mit den Festtagen katholischer Heiliger in Verbindung.",
+"フェスタ・ジュニーナは、6月に行われる音楽、踊り、食べ物、飾り付けを伴う祝祭です。カトリックの聖人の日と結びついています。"]],
+["BR",4,
+["The churrasco gathering","Churrasco buluşması","La reunión de churrasco","Le repas de churrasco","Das Churrasco-Treffen","シュハスコの集まり"],
+["Churrasco is a style of barbecue especially associated with southern Brazil. It is often enjoyed as a shared meal with family and friends.",
+"Churrasco, özellikle Brezilya'nın güneyiyle ilişkilendirilen bir barbekü tarzıdır. Aile ve arkadaşlarla paylaşılan bir yemek olarak tüketilebilir.",
+"El churrasco es un estilo de barbacoa especialmente asociado al sur de Brasil y suele disfrutarse en comidas compartidas.",
+"Le churrasco est un style de barbecue particulièrement associé au sud du Brésil, souvent partagé en famille ou entre amis.",
+"Churrasco ist eine Grilltradition, die besonders mit dem Süden Brasiliens verbunden ist und oft gemeinsam mit Familie und Freunden gegessen wird.",
+"シュハスコは特にブラジル南部と結びついたバーベキュー料理で、家族や友人と一緒に楽しむことがよくあります。"]]
 ];
 
+const factsData=facts.map((f,i)=>({
+ id:f[0]+"-"+(i%5),
+ country:f[0],
+ category:f[1],
+ title:f[2],
+ description:f[3]
+}));
+
 let lang=localStorage.getItem("cs14_lang")||"en";
+if(!languages.includes(lang))lang="en";
+
 let saved=JSON.parse(localStorage.getItem("cs14_saved")||"[]");
 let score=Number(localStorage.getItem("cs14_score")||0);
 let streak=Number(localStorage.getItem("cs14_streak")||0);
 let viewed=JSON.parse(localStorage.getItem("cs14_viewed")||"[]");
 let activeCountry=null;
 
-function t(key){return translations[lang][key]||translations.en[key]||key}
-function countryName(c){return c.names[["en","tr","es","fr","de","ja"].indexOf(lang)]||c.names[0]}
+function t(key){return ui[lang][key]||ui.en[key]||key}
+function langIndex(){return languages.indexOf(lang)}
+function countryName(c){return c.names[langIndex()]||c.names[0]}
+function factTitle(f){return f.title[langIndex()]}
+function factDescription(f){return f.description[langIndex()]}
+function categoryName(i){return t("categories")[i]}
+
 function saveState(){
  localStorage.setItem("cs14_lang",lang);
  localStorage.setItem("cs14_saved",JSON.stringify(saved));
@@ -255,7 +469,6 @@ function saveState(){
  localStorage.setItem("cs14_viewed",JSON.stringify(viewed));
 }
 function changeLanguage(){
- const languages=["en","tr","es","fr","de","ja"];
  lang=languages[(languages.indexOf(lang)+1)%languages.length];
  saveState();render();
 }
@@ -265,52 +478,49 @@ function show(id){
  document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
  render();window.scrollTo(0,0);
 }
-function allDiscoveries(){
- return countries.flatMap(c=>Array.from({length:5},(_,i)=>{
- const topic=topics[i];
- return {
-  id:c.id+"-"+i,country:c,topic:topic[0],
-  title:topic[0],
-  description:topic[1],
-  translated:topic[["en","tr","es","fr","de","ja"].indexOf(lang)+1]
- };
- }));
-}
 function toggleSave(id){
  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
  saveState();render();
 }
 function openDetail(id){
- const d=allDiscoveries().find(x=>x.id===id);
- if(!d)return;
+ const f=factsData.find(x=>x.id===id);
+ if(!f)return;
  if(!viewed.includes(id)){viewed.push(id);score+=1;saveState()}
+ const c=countries.find(x=>x.id===f.country);
  document.getElementById("detail").innerHTML=`
  <button class="btn secondary" onclick="show('discover')">← ${t("discover")}</button>
  <div class="hero">
- <div class="eyebrow">${d.country.flag} ${countryName(d.country)}</div>
- <h1>${d.title}</h1><p>${d.translated}</p>
+ <div class="eyebrow">${c.flag} ${countryName(c)}</div>
+ <span class="tag">${categoryName(f.category)}</span>
+ <h1>${factTitle(f)}</h1>
+ <p>${factDescription(f)}</p>
  <button class="btn" onclick="toggleSave('${id}')">
- ${saved.includes(id)?t("remove"):t("save")}
- </button></div>`;
+ ${saved.includes(id)?t("remove"):"♡ "+t("save")}
+ </button>
+ </div>
+ <p class="small">${t("disclaimer")}</p>`;
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById("detail").classList.add("active");
  window.scrollTo(0,0);
 }
-function discoveryCard(d){
+function discoveryCard(f){
+ const c=countries.find(x=>x.id===f.country);
  return `<div class="card">
- <div class="meta">${d.country.flag} ${countryName(d.country)}</div>
- <h3>${d.title}</h3><p>${d.translated}</p>
+ <div class="meta">${c.flag} ${countryName(c)}</div>
+ <span class="tag">${categoryName(f.category)}</span>
+ <h3>${factTitle(f)}</h3>
+ <p>${factDescription(f)}</p>
  <div class="row">
- <button class="btn secondary" onclick="toggleSave('${d.id}')">
- ${saved.includes(d.id)?"♥ "+t("remove"):"♡ "+t("save")}
+ <button class="btn secondary" onclick="toggleSave('${f.id}')">
+ ${saved.includes(f.id)?"♥ "+t("remove"):"♡ "+t("save")}
  </button>
- <button class="btn" onclick="openDetail('${d.id}')">${t("view")}</button>
- </div></div>`;
+ <button class="btn" onclick="openDetail('${f.id}')">${t("view")}</button>
+ </div>
+ </div>`;
 }
 function renderDiscover(){
- const ds=allDiscoveries();
  const day=Math.floor(Date.now()/86400000);
- const d=ds[day%ds.length];
+ const daily=factsData[day%factsData.length];
  document.getElementById("discover").innerHTML=`
  <div class="hero">
  <div class="eyebrow">CULTURE WITHOUT BORDERS</div>
@@ -318,29 +528,39 @@ function renderDiscover(){
  <div class="row">
  <div class="stat">${t("points")}<strong>${score}</strong></div>
  <div class="stat">${t("streak")}<strong>🔥 ${streak}</strong></div>
- </div></div>
+ </div>
+ </div>
  <div class="eyebrow">${t("today")}</div>
- ${discoveryCard(d)}
+ ${discoveryCard(daily)}
  <h2>${t("all")}</h2>
- ${ds.slice(0,10).map(discoveryCard).join("")}`;
+ ${factsData.map(discoveryCard).join("")}`;
 }
 function renderCountries(){
  document.getElementById("countries").innerHTML=`
  <h1>${t("countries")}</h1>
  <div class="grid">
- ${countries.map(c=>`
- <button class="country" onclick="activeCountry='${c.id}';renderCountries()">
+ ${countries.map(c=>{
+ const count=factsData.filter(f=>f.country===c.id).length;
+ return `<button class="country" onclick="activeCountry='${c.id}';renderCountries()">
  <span class="flag">${c.flag}</span>
  <strong>${countryName(c)}</strong>
- <small>5 ${t("count")}</small>
- </button>`).join("")}
+ <small>${count} ${t("count")}</small>
+ </button>`;
+ }).join("")}
+ ${countries.slice(5).map(c=>`
+ <button class="country" onclick="activeCountry='${c.id}';renderCountries()">
+ <span class="flag">${c.flag}</span><strong>${countryName(c)}</strong>
+ <small>${t("coming")}</small></button>`).join("")}
  </div>
- ${activeCountry?`
- <h2>${countryName(countries.find(c=>c.id===activeCountry))}</h2>
- <p>${t("countryIntro")}</p>
- ${allDiscoveries().filter(d=>d.country.id===activeCountry).map(discoveryCard).join("")}
- <button class="btn secondary full" onclick="activeCountry=null;renderCountries()">← ${t("countries")}</button>
- `:""}`;
+ ${activeCountry?renderCountryDetail(activeCountry):""}`;
+}
+function renderCountryDetail(id){
+ const c=countries.find(x=>x.id===id);
+ const list=factsData.filter(f=>f.country===id);
+ if(!list.length)return `<div class="card"><h3>${c.flag} ${countryName(c)}</h3><p>${t("coming")}</p></div>`;
+ return `<h2>${c.flag} ${countryName(c)}</h2>
+ ${list.map(discoveryCard).join("")}
+ <button class="btn secondary full" onclick="activeCountry=null;renderCountries()">← ${t("countries")}</button>`;
 }
 function renderCompare(){
  const options=countries.map(c=>`<option value="${c.id}">${c.flag} ${countryName(c)}</option>`).join("");
@@ -359,19 +579,21 @@ function compareCountries(){
  const b=countries.find(c=>c.id===document.getElementById("countryB").value);
  const result=document.getElementById("compareResult");
  if(a.id===b.id){result.innerHTML=`<p>${t("same")}</p>`;return}
- const topic=topics[0];
- const index=["en","tr","es","fr","de","ja"].indexOf(lang)+1;
+ const fa=factsData.find(f=>f.country===a.id);
+ const fb=factsData.find(f=>f.country===b.id);
  result.innerHTML=`
  <hr><div class="grid">
- <div><h3>${a.flag} ${countryName(a)}</h3><p>${topic[index]}</p></div>
- <div><h3>${b.flag} ${countryName(b)}</h3><p>${topic[index]}</p></div>
+ <div><h3>${a.flag} ${countryName(a)}</h3>
+ ${fa?`<span class="tag">${categoryName(fa.category)}</span><h3>${factTitle(fa)}</h3><p>${factDescription(fa)}</p>`:t("coming")}</div>
+ <div><h3>${b.flag} ${countryName(b)}</h3>
+ ${fb?`<span class="tag">${categoryName(fb.category)}</span><h3>${factTitle(fb)}</h3><p>${factDescription(fb)}</p>`:t("coming")}</div>
  </div><p class="small">${t("disclaimer")}</p>`;
 }
 function renderSaved(){
- const ds=allDiscoveries().filter(d=>saved.includes(d.id));
+ const list=factsData.filter(f=>saved.includes(f.id));
  document.getElementById("saved").innerHTML=`
  <h1>${t("savedTitle")}</h1>
- ${ds.length?ds.map(discoveryCard).join(""):`<div class="card">${t("empty")}</div>`}`;
+ ${list.length?list.map(discoveryCard).join(""):`<div class="empty">♡<p>${t("empty")}</p></div>`}`;
 }
 function renderProfile(){
  document.getElementById("profile").innerHTML=`
@@ -380,8 +602,14 @@ function renderProfile(){
  <div class="stat">${t("points")}<strong>${score}</strong></div>
  <div class="stat">${t("streak")}<strong>🔥 ${streak}</strong></div>
  </div>
- <div class="card"><h3>${t("progress")}</h3>
- <p>${viewed.length} / 100 ${t("discoveries")}</p></div>`;
+ <div class="card">
+ <h3>${t("journey")}</h3>
+ <p>${viewed.length} / 25 ${t("viewed")}</p>
+ <div style="height:7px;background:var(--panel2);border-radius:8px;overflow:hidden">
+ <div style="height:100%;width:${Math.min(100,viewed.length/25*100)}%;background:var(--gold)"></div>
+ </div>
+ <p>${saved.length} ${t("saved")}</p>
+ </div>`;
 }
 function render(){
  document.getElementById("langBtn").textContent=lang.toUpperCase();
@@ -391,7 +619,11 @@ function render(){
  document.getElementById("navCompare").textContent=t("compare");
  document.getElementById("navSaved").textContent=t("saved");
  document.getElementById("navProfile").textContent=t("profile");
- renderDiscover();renderCountries();renderCompare();renderSaved();renderProfile();
+ renderDiscover();
+ renderCountries();
+ renderCompare();
+ renderSaved();
+ renderProfile();
 }
 render();
 </script>

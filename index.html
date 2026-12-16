@@ -5,123 +5,394 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10151e">
-<title>CULTURE SWITCH 1.4</title>
+<title>CULTURE SWITCH 1.4.1</title>
 <style>
-:root{--bg:#10151e;--panel:#192330;--panel2:#233142;--text:#f4f1e9;--muted:#a4afbb;--gold:#d9b56d;--line:#334151}
+:root {
+ --bg:#10151e;--panel:#192330;--panel2:#233142;
+ --text:#f4f1e9;--muted:#a4afbb;--gold:#d9b56d;--line:#334151;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.app{max-width:700px;margin:auto;padding-bottom:85px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 18px}
-.logo{font-size:19px;font-weight:900;letter-spacing:2px}.logo span{color:var(--gold)}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.app{max-width:700px;margin:auto;padding-bottom:90px}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 18px;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
 button,select{font:inherit}
 button{cursor:pointer}
-.lang{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:20px;padding:9px 13px}
+.lang{
+ background:var(--panel2);color:white;border:1px solid var(--line);
+ border-radius:20px;padding:9px 13px;
+}
 main{padding:0 16px}
-.page{display:none}.page.active{display:block}
-.hero{padding:23px;border-radius:20px;background:linear-gradient(140deg,#29394b,#182432);border:1px solid var(--line);margin-bottom:20px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ padding:23px;border-radius:20px;
+ background:linear-gradient(140deg,#29394b,#182432);
+ border:1px solid var(--line);margin-bottom:20px;
+}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}
 h1{font-size:29px;line-height:1.2;margin:10px 0}
 h2{font-size:21px;margin:24px 0 12px}
 p{color:var(--muted);line-height:1.6}
-.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px;margin:11px 0}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ padding:16px;border-radius:16px;margin:11px 0;
+}
 .card h3{margin:8px 0}
 .meta{font-size:12px;color:var(--gold);font-weight:700}
-.btn{background:var(--gold);color:#171b20;border:0;padding:12px 15px;border-radius:11px;font-weight:800}
+.btn{
+ background:var(--gold);color:#171b20;border:0;
+ padding:12px 15px;border-radius:11px;font-weight:800;
+}
 .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .full{width:100%;margin-top:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.country{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:white}
-.country .flag{font-size:29px}.country strong{display:block;margin:7px 0}
+.country{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:15px;text-align:left;color:white;
+ min-width:0;
+}
+.country .flag{font-size:29px}
+.country strong{display:block;margin:7px 0}
 .country small{color:var(--muted)}
 .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .space{justify-content:space-between}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;flex:1;min-width:100px;color:var(--muted)}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:13px;flex:1;min-width:100px;color:var(--muted);
+}
 .stat strong{display:block;font-size:23px;color:var(--gold);margin-top:5px}
-.option{display:block;width:100%;text-align:left;background:var(--panel2);color:white;border:1px solid var(--line);padding:14px;border-radius:11px;margin:9px 0}
-.option.selected{border-color:var(--gold)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111923;border-top:1px solid var(--line);z-index:5}
-.navinner{max-width:700px;margin:auto;display:flex;justify-content:space-around;padding:10px 2px}
-.navbtn{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.navbtn span{font-size:19px}.navbtn.active{color:var(--gold)}
+select{
+ width:100%;padding:12px;margin:6px 0;background:var(--panel2);
+ color:var(--text);border:1px solid var(--line);border-radius:10px;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;background:#111923;
+ border-top:1px solid var(--line);z-index:5;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+.navinner{
+ max-width:700px;margin:auto;display:flex;
+ justify-content:space-around;padding:9px 3px;
+}
+.navbtn{
+ border:0;background:none;color:var(--muted);
+ font-size:10px;display:flex;flex:1;min-width:0;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;text-align:center;white-space:normal;
+ line-height:1.25;padding:3px 2px;
+}
+.navbtn span{font-size:19px}
+.navbtn.active{color:var(--gold)}
+@media(max-width:380px){
+ .navbtn{font-size:9px}
+ .navbtn span{font-size:17px}
+ main{padding:0 12px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">CULTURE <span>SWITCH</span></div><button class="lang" id="langBtn" onclick="changeLanguage()">EN</button></header>
+
+<header>
+ <div class="logo">CULTURE <span>SWITCH</span></div>
+ <button class="lang" id="langBtn" onclick="changeLanguage()">EN</button>
+</header>
+
 <main>
-<section id="discover" class="page active"></section>
-<section id="countries" class="page"></section>
-<section id="compare" class="page"></section>
-<section id="saved" class="page"></section>
-<section id="profile" class="page"></section>
-<section id="detail" class="page"></section>
+ <section id="discover" class="page active"></section>
+ <section id="countries" class="page"></section>
+ <section id="compare" class="page"></section>
+ <section id="saved" class="page"></section>
+ <section id="profile" class="page"></section>
+ <section id="detail" class="page"></section>
 </main>
 </div>
-<nav><div class="navinner">
-<button class="navbtn active" data-page="discover" onclick="show('discover')"><span>✦</span>Discover</button>
-<button class="navbtn" data-page="countries" onclick="show('countries')"><span>🌍</span>Countries</button>
-<button class="navbtn" data-page="compare" onclick="show('compare')"><span>⚖️</span>Compare</button>
-<button class="navbtn" data-page="saved" onclick="show('saved')"><span>♡</span>Saved</button>
-<button class="navbtn" data-page="profile" onclick="show('profile')"><span>◉</span>Profile</button>
-</div></nav>
+
+<nav>
+ <div class="navinner">
+  <button class="navbtn active" data-page="discover" onclick="show('discover')">
+   <span>✦</span><label id="navDiscover">Discover</label>
+  </button>
+  <button class="navbtn" data-page="countries" onclick="show('countries')">
+   <span>🌍</span><label id="navCountries">Countries</label>
+  </button>
+  <button class="navbtn" data-page="compare" onclick="show('compare')">
+   <span>⚖️</span><label id="navCompare">Compare</label>
+  </button>
+  <button class="navbtn" data-page="saved" onclick="show('saved')">
+   <span>♡</span><label id="navSaved">Saved</label>
+  </button>
+  <button class="navbtn" data-page="profile" onclick="show('profile')">
+   <span>◉</span><label id="navProfile">Profile</label>
+  </button>
+ </div>
+</nav>
+
 <script>
 const countries=[
-["JP","Japan","Japonya","日本","🇯🇵"],["IT","Italy","İtalya","Italia","🇮🇹"],
-["TR","Türkiye","Türkiye","Turquía","🇹🇷"],["KR","South Korea","Güney Kore","Corea del Sur","🇰🇷"],
-["BR","Brazil","Brezilya","Brasil","🇧🇷"],["MX","Mexico","Meksika","México","🇲🇽"],
-["FR","France","Fransa","Francia","🇫🇷"],["ES","Spain","İspanya","España","🇪🇸"],
-["IN","India","Hindistan","India","🇮🇳"],["CN","China","Çin","China","🇨🇳"],
-["DE","Germany","Almanya","Alemania","🇩🇪"],["GB","United Kingdom","Birleşik Krallık","Reino Unido","🇬🇧"],
-["GR","Greece","Yunanistan","Grecia","🇬🇷"],["EG","Egypt","Mısır","Egipto","🇪🇬"],
-["TH","Thailand","Tayland","Tailandia","🇹🇭"],["MA","Morocco","Fas","Marruecos","🇲🇦"],
-["US","United States","Amerika Birleşik Devletleri","Estados Unidos","🇺🇸"],
-["AU","Australia","Avustralya","Australia","🇦🇺"],
-["ID","Indonesia","Endonezya","Indonesia","🇮🇩"],
-["SE","Sweden","İsveç","Suecia","🇸🇪"]
+ {id:"JP",flag:"🇯🇵",names:["Japan","Japonya","Japón","Japon","Japan","日本"]},
+ {id:"IT",flag:"🇮🇹",names:["Italy","İtalya","Italia","Italie","Italien","イタリア"]},
+ {id:"TR",flag:"🇹🇷",names:["Türkiye","Türkiye","Turquía","Turquie","Türkei","トルコ"]},
+ {id:"KR",flag:"🇰🇷",names:["South Korea","Güney Kore","Corea del Sur","Corée du Sud","Südkorea","韓国"]},
+ {id:"BR",flag:"🇧🇷",names:["Brazil","Brezilya","Brasil","Brésil","Brasilien","ブラジル"]},
+ {id:"MX",flag:"🇲🇽",names:["Mexico","Meksika","México","Mexique","Mexiko","メキシコ"]},
+ {id:"FR",flag:"🇫🇷",names:["France","Fransa","Francia","France","Frankreich","フランス"]},
+ {id:"ES",flag:"🇪🇸",names:["Spain","İspanya","España","Espagne","Spanien","スペイン"]},
+ {id:"IN",flag:"🇮🇳",names:["India","Hindistan","India","Inde","Indien","インド"]},
+ {id:"CN",flag:"🇨🇳",names:["China","Çin","China","Chine","China","中国"]},
+ {id:"DE",flag:"🇩🇪",names:["Germany","Almanya","Alemania","Allemagne","Deutschland","ドイツ"]},
+ {id:"GB",flag:"🇬🇧",names:["United Kingdom","Birleşik Krallık","Reino Unido","Royaume-Uni","Vereinigtes Königreich","イギリス"]},
+ {id:"GR",flag:"🇬🇷",names:["Greece","Yunanistan","Grecia","Grèce","Griechenland","ギリシャ"]},
+ {id:"EG",flag:"🇪🇬",names:["Egypt","Mısır","Egipto","Égypte","Ägypten","エジプト"]},
+ {id:"TH",flag:"🇹🇭",names:["Thailand","Tayland","Tailandia","Thaïlande","Thailand","タイ"]},
+ {id:"MA",flag:"🇲🇦",names:["Morocco","Fas","Marruecos","Maroc","Marokko","モロッコ"]},
+ {id:"US",flag:"🇺🇸",names:["United States","Amerika Birleşik Devletleri","Estados Unidos","États-Unis","Vereinigte Staaten","アメリカ"]},
+ {id:"AU",flag:"🇦🇺",names:["Australia","Avustralya","Australia","Australie","Australien","オーストラリア"]},
+ {id:"ID",flag:"🇮🇩",names:["Indonesia","Endonezya","Indonesia","Indonésie","Indonesien","インドネシア"]},
+ {id:"SE",flag:"🇸🇪",names:["Sweden","İsveç","Suecia","Suède","Schweden","スウェーデン"]}
 ];
-const facts=[
-["Greetings and respect","Respectful greetings can include bowing.","Saygılı selamlaşmada eğilmek kullanılabilir.","Los saludos respetuosos pueden incluir una reverencia.","丁寧な挨拶にはお辞儀が含まれることがあります。","Gift presentation","Careful presentation can express consideration.","Özenli sunum düşünceliliği ifade edebilir.","Una presentación cuidada puede expresar consideración.","丁寧な贈り物の包装は心遣いを表します。","Home customs","Shoes are commonly removed in many homes.","Birçok evde ayakkabılar çıkarılır.","En muchos hogares se quitan los zapatos.","多くの家庭では靴を脱ぎます。","Food traditions","Regional food traditions shape everyday meals.","Bölgesel yemek gelenekleri günlük yemekleri şekillendirir.","Las tradiciones regionales influyen en las comidas.","地域の食文化が日々の食事を形作ります。","Seasonal festivals","Seasonal changes influence celebrations and food.","Mevsimler kutlamaları ve yemekleri etkiler.","Las estaciones influyen en las celebraciones y la comida.","季節の変化は祭りや食べ物に影響します。"],
-["Coffee culture","Coffee habits differ by region and occasion.","Kahve alışkanlıkları bölgeye ve duruma göre değişir.","Los hábitos del café varían según la región.","コーヒーの習慣は地域によって異なります。","Family meals","Meals can be important social gatherings.","Yemekler önemli sosyal buluşmalar olabilir.","Las comidas pueden ser reuniones sociales importantes.","食事は大切な交流の場です。","Regional cuisine","Local ingredients influence regional dishes.","Yerel malzemeler bölgesel yemekleri etkiler.","Los ingredientes locales influyen en la cocina regional.","地元の食材が郷土料理に影響します。","Public celebrations","Public celebrations bring communities together.","Kamusal kutlamalar toplulukları bir araya getirir.","Las celebraciones reúnen a las comunidades.","祭りは地域の人々を結びつけます。","Daily routines","Daily routines vary between cities and regions.","Günlük alışkanlıklar şehir ve bölgelere göre değişir.","Las rutinas varían entre ciudades y regiones.","日常の習慣は地域によって異なります。"]
-];
-const topics=[
-["Greetings","Respectful greetings vary across cultures.","Selamlaşma biçimleri kültürlere göre değişir.","Los saludos respetuosos varían según la cultura.","挨拶の仕方は文化によって異なります。"],
-["Hospitality","Hospitality is expressed in different ways.","Misafirperverlik farklı şekillerde gösterilir.","La hospitalidad se expresa de distintas maneras.","おもてなしの形は文化によって異なります。"],
-["Food","Food traditions reflect local history.","Yemek gelenekleri yerel tarihi yansıtır.","La comida refleja la historia local.","食文化は地域の歴史を反映します。"],
-["Festivals","Festivals bring people together.","Festivaller insanları bir araya getirir.","Los festivales unen a las personas.","祭りは人々を結びつけます。"],
-["Family","Family traditions vary across societies.","Aile gelenekleri toplumlara göre değişir.","Las tradiciones familiares varían.","家族の伝統は社会によって異なります。"]
-];
+
 const translations={
-en:{welcome:"Explore the world, one culture at a time.",today:"TODAY'S DISCOVERY",discover:"Discover",countries:"Countries",compare:"Compare cultures",saved:"Saved",profile:"Profile",save:"Save",remove:"Remove",all:"Explore cultures",points:"Points",streak:"Day streak",choose:"Choose two countries",compareBtn:"Compare",savedTitle:"Your saved discoveries",empty:"Nothing saved yet.",progress:"Your journey",discoveries:"Discoveries",view:"Explore",home:"Discover"},
-tr:{welcome:"Dünyayı kültür kültür keşfet.",today:"GÜNÜN KEŞFİ",discover:"Keşfet",countries:"Ülkeler",compare:"Kültürleri karşılaştır",saved:"Kaydedilenler",profile:"Profil",save:"Kaydet",remove:"Kaldır",all:"Kültürleri keşfet",points:"Puan",streak:"Günlük seri",choose:"İki ülke seç",compareBtn:"Karşılaştır",savedTitle:"Kaydedilen keşiflerin",empty:"Henüz kayıt yok.",progress:"Kültür yolculuğun",discoveries:"Keşifler",view:"İncele",home:"Keşfet"},
-es:{welcome:"Explora el mundo, una cultura a la vez.",today:"DESCUBRIMIENTO DE HOY",discover:"Descubrir",countries:"Países",compare:"Comparar culturas",saved:"Guardados",profile:"Perfil",save:"Guardar",remove:"Quitar",all:"Explorar culturas",points:"Puntos",streak:"Racha",choose:"Elige dos países",compareBtn:"Comparar",savedTitle:"Tus descubrimientos",empty:"Todavía no hay guardados.",progress:"Tu recorrido",discoveries:"Descubrimientos",view:"Explorar",home:"Descubrir"},
-fr:{welcome:"Explorez le monde, une culture à la fois.",today:"DÉCOUVERTE DU JOUR",discover:"Découvrir",countries:"Pays",compare:"Comparer les cultures",saved:"Favoris",profile:"Profil",save:"Enregistrer",remove:"Retirer",all:"Explorer les cultures",points:"Points",streak:"Série",choose:"Choisissez deux pays",compareBtn:"Comparer",savedTitle:"Vos découvertes",empty:"Aucun favori pour le moment.",progress:"Votre parcours",discoveries:"Découvertes",view:"Explorer",home:"Découvrir"},
-de:{welcome:"Entdecke die Welt, eine Kultur nach der anderen.",today:"ENTDECKUNG DES TAGES",discover:"Entdecken",countries:"Länder",compare:"Kulturen vergleichen",saved:"Gespeichert",profile:"Profil",save:"Speichern",remove:"Entfernen",all:"Kulturen entdecken",points:"Punkte",streak:"Serie",choose:"Wähle zwei Länder",compareBtn:"Vergleichen",savedTitle:"Deine Entdeckungen",empty:"Noch nichts gespeichert.",progress:"Deine Reise",discoveries:"Entdeckungen",view:"Entdecken",home:"Entdecken"},
-ja:{welcome:"文化を通じて世界を発見しよう。",today:"今日の発見",discover:"発見",countries:"国",compare:"文化を比較",saved:"保存済み",profile:"プロフィール",save:"保存",remove:"削除",all:"文化を探す",points:"ポイント",streak:"連続日数",choose:"2つの国を選択",compareBtn:"比較する",savedTitle:"保存した発見",empty:"保存はまだありません。",progress:"あなたの旅",discoveries:"発見",view:"見る",home:"発見"}
+en:{
+welcome:"Explore the world, one culture at a time.",today:"TODAY'S DISCOVERY",
+discover:"Discover",countries:"Countries",compare:"Compare",saved:"Saved",
+profile:"Profile",save:"Save",remove:"Remove",all:"Explore cultures",
+points:"Points",streak:"Day streak",choose:"Choose two countries",
+compareBtn:"Compare",savedTitle:"Your saved discoveries",
+empty:"Nothing saved yet.",progress:"Your journey",
+discoveries:"Discoveries",view:"Explore",count:"discoveries",
+countryIntro:"Discover cultural traditions and everyday life.",
+same:"Please select two different countries.",
+disclaimer:"These are introductory examples, not rules that apply to every person."
+},
+tr:{
+welcome:"Dünyayı kültür kültür keşfet.",today:"GÜNÜN KEŞFİ",
+discover:"Keşfet",countries:"Ülkeler",compare:"Karşılaştır",
+saved:"Kaydedilenler",profile:"Profil",save:"Kaydet",remove:"Kaldır",
+all:"Kültürleri keşfet",points:"Puan",streak:"Günlük seri",
+choose:"İki ülke seç",compareBtn:"Karşılaştır",
+savedTitle:"Kaydedilen keşiflerin",empty:"Henüz kayıt yok.",
+progress:"Kültür yolculuğun",discoveries:"Keşifler",view:"İncele",
+count:"keşif",countryIntro:"Kültürel gelenekleri ve günlük yaşamı keşfet.",
+same:"Lütfen farklı iki ülke seç.",disclaimer:"Bunlar genel tanıtım bilgileridir; her birey için geçerli kurallar değildir."
+},
+es:{
+welcome:"Explora el mundo, una cultura a la vez.",today:"DESCUBRIMIENTO DE HOY",
+discover:"Descubrir",countries:"Países",compare:"Comparar",
+saved:"Guardados",profile:"Perfil",save:"Guardar",remove:"Quitar",
+all:"Explorar culturas",points:"Puntos",streak:"Racha",
+choose:"Elige dos países",compareBtn:"Comparar",
+savedTitle:"Tus descubrimientos",empty:"Todavía no hay guardados.",
+progress:"Tu recorrido",discoveries:"Descubrimientos",view:"Explorar",
+count:"descubrimientos",countryIntro:"Descubre las tradiciones culturales y la vida cotidiana.",
+same:"Selecciona dos países diferentes.",disclaimer:"Son ejemplos introductorios, no reglas para todas las personas."
+},
+fr:{
+welcome:"Explorez le monde, une culture à la fois.",today:"DÉCOUVERTE DU JOUR",
+discover:"Découvrir",countries:"Pays",compare:"Comparer",
+saved:"Favoris",profile:"Profil",save:"Enregistrer",remove:"Retirer",
+all:"Explorer les cultures",points:"Points",streak:"Série",
+choose:"Choisissez deux pays",compareBtn:"Comparer",
+savedTitle:"Vos découvertes",empty:"Aucun favori pour le moment.",
+progress:"Votre parcours",discoveries:"Découvertes",view:"Explorer",
+count:"découvertes",countryIntro:"Découvrez les traditions et la vie quotidienne.",
+same:"Choisissez deux pays différents.",disclaimer:"Ce sont des exemples généraux, pas des règles universelles."
+},
+de:{
+welcome:"Entdecke die Welt, eine Kultur nach der anderen.",today:"ENTDECKUNG DES TAGES",
+discover:"Entdecken",countries:"Länder",compare:"Vergleichen",
+saved:"Gespeichert",profile:"Profil",save:"Speichern",remove:"Entfernen",
+all:"Kulturen entdecken",points:"Punkte",streak:"Serie",
+choose:"Wähle zwei Länder",compareBtn:"Vergleichen",
+savedTitle:"Deine Entdeckungen",empty:"Noch nichts gespeichert.",
+progress:"Deine Reise",discoveries:"Entdeckungen",view:"Entdecken",
+count:"Entdeckungen",countryIntro:"Entdecke kulturelle Traditionen und den Alltag.",
+same:"Bitte wähle zwei verschiedene Länder.",disclaimer:"Dies sind allgemeine Beispiele, keine universellen Regeln."
+},
+ja:{
+welcome:"文化を通じて世界を発見しよう。",today:"今日の発見",
+discover:"発見",countries:"国",compare:"比較",
+saved:"保存済み",profile:"プロフィール",save:"保存",remove:"削除",
+all:"文化を探す",points:"ポイント",streak:"連続日数",
+choose:"2つの国を選択",compareBtn:"比較する",
+savedTitle:"保存した発見",empty:"保存はまだありません。",
+progress:"あなたの旅",discoveries:"発見",view:"見る",
+count:"件の発見",countryIntro:"文化や日常生活を発見しましょう。",
+same:"異なる2つの国を選択してください。",disclaimer:"これは一般的な紹介であり、すべての人に当てはまる規則ではありません。"
+}
 };
+
+const topics=[
+["Greetings","Respectful greetings vary across cultures.","Saygılı selamlaşma biçimleri kültürlere göre değişir.","Los saludos respetuosos varían según las culturas.","Les salutations respectueuses varient selon les cultures.","Respektvolle Begrüßungen unterscheiden sich je nach Kultur.","丁寧な挨拶の方法は文化によって異なります。"],
+["Hospitality","Hospitality is expressed in different ways.","Misafirperverlik farklı şekillerde gösterilir.","La hospitalidad se expresa de distintas maneras.","L'hospitalité s'exprime de différentes façons.","Gastfreundschaft zeigt sich auf unterschiedliche Weise.","おもてなしの形は文化によって異なります。"],
+["Food traditions","Food traditions reflect local history and ingredients.","Yemek gelenekleri yerel tarihi ve malzemeleri yansıtır.","Las tradiciones culinarias reflejan la historia local.","Les traditions culinaires reflètent l'histoire locale.","Esskultur spiegelt die lokale Geschichte wider.","食文化は地域の歴史を反映します。"],
+["Festivals","Festivals bring communities together.","Festivaller toplulukları bir araya getirir.","Los festivales reúnen a las comunidades.","Les festivals rassemblent les communautés.","Feste bringen Gemeinschaften zusammen.","祭りは地域の人々を結びつけます。"],
+["Family life","Family traditions vary across societies.","Aile gelenekleri toplumlara göre değişir.","Las tradiciones familiares varían según la sociedad.","Les traditions familiales varient selon les sociétés.","Familientraditionen unterscheiden sich je nach Gesellschaft.","家族の伝統は社会によって異なります。"]
+];
+
 let lang=localStorage.getItem("cs14_lang")||"en";
 let saved=JSON.parse(localStorage.getItem("cs14_saved")||"[]");
 let score=Number(localStorage.getItem("cs14_score")||0);
 let streak=Number(localStorage.getItem("cs14_streak")||0);
 let viewed=JSON.parse(localStorage.getItem("cs14_viewed")||"[]");
 let activeCountry=null;
-let selected=[];
-const tr=k=>translations[lang][k]||translations.en[k]||k;
-function countryName(c){return c[lang==="tr"?2:lang==="es"?3:lang==="ja"?2:1]}
-function saveState(){localStorage.setItem("cs14_lang",lang);localStorage.setItem("cs14_saved",JSON.stringify(saved));localStorage.setItem("cs14_score",score);localStorage.setItem("cs14_streak",streak);localStorage.setItem("cs14_viewed",JSON.stringify(viewed))}
-function changeLanguage(){const langs=["en","tr","es","fr","de","ja"];lang=langs[(langs.indexOf(lang)+1)%langs.length];saveState();render()}
-function show(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.page===id));render();window.scrollTo(0,0)}
-function dataFor(c,i){const topic=topics[i%5];return {id:c[0]+"-"+i,country:c,topic:topic,title:topic[0],description:topic[1],translated:topic[lang==="tr"?2:lang==="es"?3:lang==="ja"?4:1]}}
-function allDiscoveries(){return countries.flatMap(c=>Array.from({length:5},(_,i)=>dataFor(c,i)))}
-function openDetail(id){const d=allDiscoveries().find(x=>x.id===id);if(!d)return;if(!viewed.includes(id)){viewed.push(id);score+=1;saveState()}document.getElementById("detail").innerHTML=`<button class="btn secondary" onclick="show('discover')">← ${tr("home")}</button><div class="hero"><div class="eyebrow">${d.country[4]} ${countryName(d.country)}</div><h1>${d.title}</h1><p>${d.translated}</p><button class="btn" onclick="toggleSave('${id}')">${saved.includes(id)?tr("remove"):tr("save")}</button></div>`;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("detail").classList.add("active");window.scrollTo(0,0)}
-function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];saveState();render()}
-function renderDiscover(){const ds=allDiscoveries();const day=Math.floor(Date.now()/86400000);const d=ds[day%ds.length];document.getElementById("discover").innerHTML=`<div class="hero"><div class="eyebrow">CULTURE WITHOUT BORDERS</div><h1>${tr("welcome")}</h1><div class="row"><div class="stat">${tr("points")}<strong>${score}</strong></div><div class="stat">${tr("streak")}<strong>🔥 ${streak}</strong></div></div></div><div class="eyebrow">${tr("today")}</div>${discoveryCard(d)}<h2>${tr("all")}</h2>${ds.slice(0,10).map(discoveryCard).join("")}`}
-function discoveryCard(d){return `<div class="card"><div class="meta">${d.country[4]} ${countryName(d.country)}</div><h3>${d.title}</h3><p>${d.translated}</p><div class="row"><button class="btn secondary" onclick="toggleSave('${d.id}')">${saved.includes(d.id)?"♥": "♡"} ${saved.includes(d.id)?tr("remove"):tr("save")}</button><button class="btn" onclick="openDetail('${d.id}')">${tr("view")}</button></div></div>`}
-function renderCountries(){document.getElementById("countries").innerHTML=`<h1>${tr("countries")}</h1><div class="grid">${countries.map(c=>`<button class="country" onclick="activeCountry='${c[0]}';renderCountries()"><span class="flag">${c[4]}</span><strong>${countryName(c)}</strong><small>5 discoveries</small></button>`).join("")}</div>${activeCountry?`<h2>${countryName(countries.find(c=>c[0]===activeCountry))}</h2>${allDiscoveries().filter(d=>d.country[0]===activeCountry).map(discoveryCard).join("")}`:""}`}
-function renderCompare(){const opts=countries.map(c=>`<option value="${c[0]}">${c[4]} ${countryName(c)}</option>`).join("");document.getElementById("compare").innerHTML=`<h1>${tr("compare")}</h1><div class="card"><p>${tr("choose")}</p><select id="countryA">${opts}</select><select id="countryB">${opts}</select><button class="btn full" onclick="compareCountries()">${tr("compareBtn")}</button><div id="compareResult"></div></div>`}
-function compareCountries(){const a=countries.find(c=>c[0]===document.getElementById("countryA").value);const b=countries.find(c=>c[0]===document.getElementById("countryB").value);if(a[0]===b[0]){document.getElementById("compareResult").innerHTML="<p>Select two different countries.</p>";return}const topic=topics[0];document.getElementById("compareResult").innerHTML=`<hr><div class="grid"><div><h3>${a[4]} ${countryName(a)}</h3><p>${topic[lang==="tr"?2:lang==="es"?3:lang==="ja"?4:1]}</p></div><div><h3>${b[4]} ${countryName(b)}</h3><p>${topic[lang==="tr"?2:lang==="es"?3:lang==="ja"?4:1]}</p></div></div><p>These are broad introductory examples, not rules that apply to every person.</p>`}
-function renderSaved(){const ds=allDiscoveries().filter(d=>saved.includes(d.id));document.getElementById("saved").innerHTML=`<h1>${tr("savedTitle")}</h1>${ds.length?ds.map(discoveryCard).join(""):`<div class="card">${tr("empty")}</div>`}`}
-function renderProfile(){document.getElementById("profile").innerHTML=`<h1>${tr("profile")}</h1><div class="row"><div class="stat">${tr("points")}<strong>${score}</strong></div><div class="stat">${tr("streak")}<strong>🔥 ${streak}</strong></div></div><div class="card"><h3>${tr("progress")}</h3><p>${viewed.length} / 100 ${tr("discoveries")}</p></div>`}
-function render(){document.getElementById("langBtn").textContent=lang.toUpperCase();document.documentElement.lang=lang;document.querySelectorAll(".navbtn").forEach((b,i)=>{const keys=["discover","countries","compare","saved","profile"];b.lastChild.textContent=tr(keys[i])});renderDiscover();renderCountries();renderCompare();renderSaved();renderProfile()}
+
+function t(key){return translations[lang][key]||translations.en[key]||key}
+function countryName(c){return c.names[["en","tr","es","fr","de","ja"].indexOf(lang)]||c.names[0]}
+function saveState(){
+ localStorage.setItem("cs14_lang",lang);
+ localStorage.setItem("cs14_saved",JSON.stringify(saved));
+ localStorage.setItem("cs14_score",score);
+ localStorage.setItem("cs14_streak",streak);
+ localStorage.setItem("cs14_viewed",JSON.stringify(viewed));
+}
+function changeLanguage(){
+ const languages=["en","tr","es","fr","de","ja"];
+ lang=languages[(languages.indexOf(lang)+1)%languages.length];
+ saveState();render();
+}
+function show(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ render();window.scrollTo(0,0);
+}
+function allDiscoveries(){
+ return countries.flatMap(c=>Array.from({length:5},(_,i)=>{
+ const topic=topics[i];
+ return {
+  id:c.id+"-"+i,country:c,topic:topic[0],
+  title:topic[0],
+  description:topic[1],
+  translated:topic[["en","tr","es","fr","de","ja"].indexOf(lang)+1]
+ };
+ }));
+}
+function toggleSave(id){
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ saveState();render();
+}
+function openDetail(id){
+ const d=allDiscoveries().find(x=>x.id===id);
+ if(!d)return;
+ if(!viewed.includes(id)){viewed.push(id);score+=1;saveState()}
+ document.getElementById("detail").innerHTML=`
+ <button class="btn secondary" onclick="show('discover')">← ${t("discover")}</button>
+ <div class="hero">
+ <div class="eyebrow">${d.country.flag} ${countryName(d.country)}</div>
+ <h1>${d.title}</h1><p>${d.translated}</p>
+ <button class="btn" onclick="toggleSave('${id}')">
+ ${saved.includes(id)?t("remove"):t("save")}
+ </button></div>`;
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById("detail").classList.add("active");
+ window.scrollTo(0,0);
+}
+function discoveryCard(d){
+ return `<div class="card">
+ <div class="meta">${d.country.flag} ${countryName(d.country)}</div>
+ <h3>${d.title}</h3><p>${d.translated}</p>
+ <div class="row">
+ <button class="btn secondary" onclick="toggleSave('${d.id}')">
+ ${saved.includes(d.id)?"♥ "+t("remove"):"♡ "+t("save")}
+ </button>
+ <button class="btn" onclick="openDetail('${d.id}')">${t("view")}</button>
+ </div></div>`;
+}
+function renderDiscover(){
+ const ds=allDiscoveries();
+ const day=Math.floor(Date.now()/86400000);
+ const d=ds[day%ds.length];
+ document.getElementById("discover").innerHTML=`
+ <div class="hero">
+ <div class="eyebrow">CULTURE WITHOUT BORDERS</div>
+ <h1>${t("welcome")}</h1>
+ <div class="row">
+ <div class="stat">${t("points")}<strong>${score}</strong></div>
+ <div class="stat">${t("streak")}<strong>🔥 ${streak}</strong></div>
+ </div></div>
+ <div class="eyebrow">${t("today")}</div>
+ ${discoveryCard(d)}
+ <h2>${t("all")}</h2>
+ ${ds.slice(0,10).map(discoveryCard).join("")}`;
+}
+function renderCountries(){
+ document.getElementById("countries").innerHTML=`
+ <h1>${t("countries")}</h1>
+ <div class="grid">
+ ${countries.map(c=>`
+ <button class="country" onclick="activeCountry='${c.id}';renderCountries()">
+ <span class="flag">${c.flag}</span>
+ <strong>${countryName(c)}</strong>
+ <small>5 ${t("count")}</small>
+ </button>`).join("")}
+ </div>
+ ${activeCountry?`
+ <h2>${countryName(countries.find(c=>c.id===activeCountry))}</h2>
+ <p>${t("countryIntro")}</p>
+ ${allDiscoveries().filter(d=>d.country.id===activeCountry).map(discoveryCard).join("")}
+ <button class="btn secondary full" onclick="activeCountry=null;renderCountries()">← ${t("countries")}</button>
+ `:""}`;
+}
+function renderCompare(){
+ const options=countries.map(c=>`<option value="${c.id}">${c.flag} ${countryName(c)}</option>`).join("");
+ document.getElementById("compare").innerHTML=`
+ <h1>${t("compare")}</h1>
+ <div class="card">
+ <p>${t("choose")}</p>
+ <select id="countryA">${options}</select>
+ <select id="countryB">${options}</select>
+ <button class="btn full" onclick="compareCountries()">${t("compareBtn")}</button>
+ <div id="compareResult"></div>
+ </div>`;
+}
+function compareCountries(){
+ const a=countries.find(c=>c.id===document.getElementById("countryA").value);
+ const b=countries.find(c=>c.id===document.getElementById("countryB").value);
+ const result=document.getElementById("compareResult");
+ if(a.id===b.id){result.innerHTML=`<p>${t("same")}</p>`;return}
+ const topic=topics[0];
+ const index=["en","tr","es","fr","de","ja"].indexOf(lang)+1;
+ result.innerHTML=`
+ <hr><div class="grid">
+ <div><h3>${a.flag} ${countryName(a)}</h3><p>${topic[index]}</p></div>
+ <div><h3>${b.flag} ${countryName(b)}</h3><p>${topic[index]}</p></div>
+ </div><p class="small">${t("disclaimer")}</p>`;
+}
+function renderSaved(){
+ const ds=allDiscoveries().filter(d=>saved.includes(d.id));
+ document.getElementById("saved").innerHTML=`
+ <h1>${t("savedTitle")}</h1>
+ ${ds.length?ds.map(discoveryCard).join(""):`<div class="card">${t("empty")}</div>`}`;
+}
+function renderProfile(){
+ document.getElementById("profile").innerHTML=`
+ <h1>${t("profile")}</h1>
+ <div class="row">
+ <div class="stat">${t("points")}<strong>${score}</strong></div>
+ <div class="stat">${t("streak")}<strong>🔥 ${streak}</strong></div>
+ </div>
+ <div class="card"><h3>${t("progress")}</h3>
+ <p>${viewed.length} / 100 ${t("discoveries")}</p></div>`;
+}
+function render(){
+ document.getElementById("langBtn").textContent=lang.toUpperCase();
+ document.documentElement.lang=lang;
+ document.getElementById("navDiscover").textContent=t("discover");
+ document.getElementById("navCountries").textContent=t("countries");
+ document.getElementById("navCompare").textContent=t("compare");
+ document.getElementById("navSaved").textContent=t("saved");
+ document.getElementById("navProfile").textContent=t("profile");
+ renderDiscover();renderCountries();renderCompare();renderSaved();renderProfile();
+}
 render();
 </script>
 </body>
